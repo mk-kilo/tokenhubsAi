@@ -16,5 +16,4 @@ deepseek-flash (DeepSeek)
   note: Off-peak: all other hours, weekends and Chinese public holidays (half the peak price)
 
 Estimate from official list prices, not an invoice.
-(the web calculator uses 35% cache: it caps at 90% and moves in 5% steps)
-https://tokenhubs.dev/?model=deepseek-flash-peak&in=8000&out=1500&vol=500&unit=day&cache=35&utm_source=cli
+(no tokenhubs.dev link: the web calculator shows deepseek-flash in USD, so its total would not match this CNY estimate; run without --currency CNY for a matching link. No exchange rate is applied anywhere.)

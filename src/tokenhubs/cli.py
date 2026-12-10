@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlparse
 
 from . import __version__
 from .core import (
-    Estimate, UnknownModelError, data_info, estimate, get_model, list_models, read_jsonl, reprice, share_link,
+    Estimate, UnknownModelError, data_info, estimate, get_model, list_models, read_jsonl, reprice, share_link, site_currency,
     site_cache_pct, stale_prices,
 )
 
@@ -38,6 +38,20 @@ def _link_enabled(args: argparse.Namespace) -> bool:
     if os.environ.get("TOKENHUBS_NO_LINK", "").strip() not in ("", "0", "false", "False"):
         return False
     return sys.stdout.isatty()
+
+
+def _print_link(model: str, currency: str, link: str) -> None:
+    """Print a tokenhubs.dev link only when the site will show the same currency as this estimate.
+
+    The site shows each model in one currency (USD when the provider publishes USD). A link that opens it in
+    USD under a CNY estimate would show a different total, so it is left out and the reason is printed."""
+    site = site_currency(model)
+    if currency != site:
+        print("(no tokenhubs.dev link: the web calculator shows %s in %s, so its total would not match this %s "
+              "estimate; run without --currency %s for a matching link. No exchange rate is applied anywhere.)"
+              % (model, site, currency, currency))
+    else:
+        print(link)
 
 
 def _warn_stale(ests: Sequence[Estimate]) -> None:
@@ -114,9 +128,9 @@ def cmd_est(args: argparse.Namespace) -> int:
     print("")
     print("Estimate from official list prices, not an invoice.")
     if _link_enabled(args):
-        if site_cache_pct(cache) != cache:
+        if site_cache_pct(cache) != cache and ests[0].currency == site_currency(args.model):
             print("(the web calculator uses %d%% cache: it caps at 90%% and moves in 5%% steps)" % site_cache_pct(cache))
-        print(share_link(args.model, inp, out, vol, unit, cache, period=args.period or implied))
+        _print_link(args.model, ests[0].currency, share_link(args.model, inp, out, vol, unit, cache, period=args.period or implied))
     return 0
 
 
@@ -178,8 +192,8 @@ def cmd_reprice(args: argparse.Namespace) -> int:
         all_in = u.all_input_tokens
         cache_pct = 100.0 * u.cache_read_tokens / all_in if all_in else 0.0
         vol, unit = (u.records / args.days, "day") if args.days else (u.records, "month")
-        print(share_link(e.model, round(all_in / u.records), round(u.output_tokens / u.records), round(vol, 2), unit, cache_pct,
-                         period=e.period))
+        _print_link(e.model, e.currency, share_link(e.model, round(all_in / u.records), round(u.output_tokens / u.records),
+                                                    round(vol, 2), unit, cache_pct, period=e.period))
     return 0
 
 
@@ -229,7 +243,8 @@ def cmd_count(args: argparse.Namespace) -> int:
     if _link_enabled(args):
         model = args.model or rows[0][0]["id"]
         n = c.o200k if (c.o200k is not None and get_model(model)[0]["provider"] == "OpenAI") else c.approx
-        print(share_link(model, n, 0, 1, "month", 0))
+        mrow = [r for r in rows if r[0]["id"] == get_model(model)[0]["id"]]
+        _print_link(model, mrow[0][3].currency if mrow else site_currency(model), share_link(model, n, 0, 1, "month", 0))
     return 0
 
 

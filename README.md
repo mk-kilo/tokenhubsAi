@@ -100,8 +100,11 @@ output says so (tiktoken downloads its encoding file the first time it runs; tok
 
 **The link line**: when output goes to a terminal, the last line is a tokenhubs.dev link that opens the same workload
 in the web calculator. It is never printed when output is piped or with `--json`. Turn it off with `--no-link` or
-`TOKENHUBS_NO_LINK=1`. The web page recomputes with the rates it lists when opened, which can differ from this
-package's bundled prices (for example, the site shows Doubao in USD).
+`TOKENHUBS_NO_LINK=1`. The web page recomputes with the rates it lists when opened, which can differ slightly from this
+package's bundled prices if one of them has been updated since. The web calculator shows each model in one currency
+(USD when the provider publishes USD, otherwise the provider's own, e.g. CNY for Doubao). If you ask for another
+currency (for example `--currency CNY` on DeepSeek), no link is printed and a line says why, because the page's total
+would be in a different currency and would not match; no exchange rate is applied anywhere.
 
 ## Python
 

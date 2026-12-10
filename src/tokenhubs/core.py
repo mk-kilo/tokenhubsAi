@@ -372,6 +372,12 @@ def site_cache_pct(cache_pct: float) -> int:
     return int(min(SITE_MAX_CACHE_PCT, round(max(0.0, cache_pct) / 5) * 5))
 
 
+def site_currency(model: str) -> str:
+    """The currency tokenhubs.dev shows for this model (USD when the provider publishes USD, else its own)."""
+    m, _ = get_model(model)
+    return m["currencies"][0]
+
+
 def share_link(model: str, input_tokens: float, output_tokens: float, volume: float, unit: str = "month",
                cache_pct: float = 0, *, period: Optional[str] = None, utm_source: str = "cli") -> str:
     """A tokenhubs.dev link that opens the calculator with this workload.

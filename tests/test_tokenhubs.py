@@ -260,6 +260,23 @@ class TestCli(unittest.TestCase):
         _, out, _ = run(argv + ["--json"], tty=True, env={"TOKENHUBS_NO_LINK": ""})
         json.loads(out)
 
+    def test_no_mismatching_link_for_cny_estimate(self):
+        # tokenhubs.dev shows DeepSeek in USD, so a link under a CNY estimate would show a different total
+        argv = ["est", "-m", "deepseek-flash", "--currency", "CNY", "--vol", "500", "--unit", "day"]
+        _, out, _ = run(argv, tty=True, env={"TOKENHUBS_NO_LINK": ""})
+        self.assertIn("\u00a5", out)
+        self.assertNotIn("https://tokenhubs.dev/?model=", out)
+        self.assertIn("no tokenhubs.dev link", out)
+        self.assertIn("shows deepseek-flash in USD", out)
+        # same model in USD still gets its link; Doubao (CNY-only) keeps its link under CNY
+        _, out, _ = run(argv[:3] + ["--vol", "500", "--unit", "day"], tty=True, env={"TOKENHUBS_NO_LINK": ""})
+        self.assertTrue(out.strip().splitlines()[-1].startswith("https://tokenhubs.dev/?model=deepseek-flash-peak&"))
+        _, out, _ = run(["est", "-m", "doubao-seed-2.1-pro"], tty=True, env={"TOKENHUBS_NO_LINK": ""})
+        self.assertTrue(out.strip().splitlines()[-1].startswith("https://tokenhubs.dev/?model=doubao-seed-2.1-pro&"))
+        from tokenhubs import site_currency
+        self.assertEqual(site_currency("doubao-seed-2.1-pro"), "CNY")
+        self.assertEqual(site_currency("deepseek-flash"), "USD")
+
     def test_est_from_url(self):
         code, out, _ = run(["est", "--url", "https://tokenhubs.dev/?model=anthropic/claude-sonnet-5.5&in=8000"
                             "&out=1500&vol=3000&unit=month&cache=35", "--json"])
