@@ -1,0 +1,11 @@
+Claude Sonnet 5.5 (Anthropic)
+  3,000 requests/month x 8,000 in + 1,500 out tokens, cache hit 35%
+
+  Monthly cost: $77.04
+    input      $31.20
+    cache read $0.8400
+    output     $45.00
+  price/1M: in $2.00, out $10.00, cache read $0.1000 | official, checked 2026-12-01 | https://platform.claude.com/docs/en/about-claude/pricing
+  note: Cache read 0.05x base input
+
+Estimate from official list prices, not an invoice.

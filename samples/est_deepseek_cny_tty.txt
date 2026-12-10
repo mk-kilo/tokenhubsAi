@@ -1,0 +1,20 @@
+deepseek-flash (DeepSeek)
+  15,000 requests/month (500/day x 30) x 8,000 in + 1,500 out tokens, cache hit 37%
+
+  Monthly cost (peak): ¥332.98
+    input      ¥151.20
+    cache read ¥1.78
+    output     ¥180.00
+  price/1M: in ¥2.00, out ¥8.00, cache read ¥0.0400 | official, checked 2026-12-10 | https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+  note: Peak: Beijing time Mon-Fri 9:00-12:00 and 14:00-18:00, excluding Chinese public holidays
+
+  Monthly cost (off-peak): ¥166.49
+    input      ¥75.60
+    cache read ¥0.8880
+    output     ¥90.00
+  price/1M: in ¥1.00, out ¥4.00, cache read ¥0.0200 | official, checked 2026-12-10 | https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+  note: Off-peak: all other hours, weekends and Chinese public holidays (half the peak price)
+
+Estimate from official list prices, not an invoice.
+(the web calculator uses 35% cache: it caps at 90% and moves in 5% steps)
+https://tokenhubs.dev/?model=deepseek-flash-peak&in=8000&out=1500&vol=500&unit=day&cache=35&utm_source=cli

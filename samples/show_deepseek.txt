@@ -1,0 +1,14 @@
+deepseek-flash (DeepSeek), id deepseek-flash
+  also matches: deepseek-flash-peak, deepseek-flash-offpeak, deepseek-v4-flash, deepseek-v4-flash-vision-exp
+  USD peak: in 0.3, out 1.2, cache read 0.006 per 1M
+    official, checked 2026-12-01: https://api-docs.deepseek.com/quick_start/pricing/
+    note: Mon–Fri 01–04 & 06–10 UTC (excl. CN holidays)
+  USD offpeak: in 0.15, out 0.6, cache read 0.003 per 1M
+    official, checked 2026-12-01: https://api-docs.deepseek.com/quick_start/pricing/
+    note: 50% off peak; nights, weekends & CN holidays
+  CNY peak: in 2, out 8, cache read 0.04 per 1M
+    official, checked 2026-12-10: https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+    note: Peak: Beijing time Mon-Fri 9:00-12:00 and 14:00-18:00, excluding Chinese public holidays
+  CNY offpeak: in 1, out 4, cache read 0.02 per 1M
+    official, checked 2026-12-10: https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+    note: Off-peak: all other hours, weekends and Chinese public holidays (half the peak price)

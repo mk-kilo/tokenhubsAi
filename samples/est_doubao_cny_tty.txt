@@ -1,0 +1,12 @@
+Doubao Seed 2.1 Pro (Volcengine)
+  3,000 requests/month x 8,000 in + 1,500 out tokens, cache hit 35%
+
+  Monthly cost: ¥238.68
+    input      ¥93.60
+    cache read ¥10.08
+    output     ¥135.00
+  price/1M: in ¥6.00, out ¥30.00, cache read ¥1.20 | official, checked 2026-12-03 | https://docs.volcengine.com/docs/ark/model-pricing
+  note: Official CNY list price, online inference, input 0-1024K tokens, cache hit 1.20 per 1M (checked 2026-12-03)
+
+Estimate from official list prices, not an invoice.
+https://tokenhubs.dev/?model=doubao-seed-2.1-pro&in=8000&out=1500&vol=3000&unit=month&cache=35&utm_source=cli

@@ -1,0 +1,7 @@
+Qwen3.8-Max (Alibaba Qwen), id qwen3.8-max
+  USD: in 2, out 6 per 1M
+    official, checked 2026-12-11: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    note: International (Singapore), 0-1M input tokens, no tiers. Cache-hit price is not 10% of input and is not published in the docs, so cached input is billed at the full input rate here
+  CNY: in 12, out 36 per 1M
+    official, checked 2026-12-11: https://help.aliyun.com/zh/model-studio/model-pricing
+    note: China (Beijing) deployment, CNY page, 0-1M input tokens, no tiers. Cache-hit price not published in the docs

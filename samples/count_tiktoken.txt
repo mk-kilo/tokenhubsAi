@@ -1,0 +1,12 @@
+README.md: 1 file, 6,357 characters
+  approx tokens: 1,590  (heuristic: ~4 characters or 1 CJK character per token; not a real tokenizer)
+  o200k_base tokens: 1,797  (tiktoken; used for OpenAI models only)
+
+Input cost of sending this as one request (output not included):
+  gpt-6.2-sol            1,797  o200k_base $0.0036
+  gpt-6.2-astra          1,797  o200k_base $0.0144
+  gpt-6.1-terra          1,797  o200k_base $0.0018
+  gpt-6-luna             1,797  o200k_base $0.0002
+  gpt-5.4                1,797  o200k_base $0.0045
+
+Counts for Claude, Gemini, DeepSeek, Qwen and other non-OpenAI models are approximate.

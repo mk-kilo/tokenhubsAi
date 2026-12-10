@@ -1,0 +1,13 @@
+Qwen3.8-Max (Alibaba Qwen)
+  3,000 requests/month x 8,000 in + 1,500 out tokens, cache hit 35%
+
+  Monthly cost: $75.00
+    input      $31.20
+    cache read $16.80
+    output     $27.00
+  price/1M: in $2.00, out $6.00 | official, checked 2026-12-11 | https://www.alibabacloud.com/help/en/model-studio/model-pricing
+  note: International (Singapore), 0-1M input tokens, no tiers. Cache-hit price is not 10% of input and is not published in the docs, so cached input is billed at the full input rate here
+  note: no cache-read price in the data; cached tokens billed at the input price
+
+Estimate from official list prices, not an invoice.
+https://tokenhubs.dev/?model=qwen3.8-max&in=8000&out=1500&vol=3000&unit=month&cache=35&utm_source=cli

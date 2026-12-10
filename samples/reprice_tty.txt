@@ -1,0 +1,16 @@
+Usage: 3 records (2 lines skipped: no usage found)
+  input 1,300 (uncached) + cache read 1,200 + cache write 100, output 350 tokens
+
+  Model                               Cost of these records
+  now: gpt-5.4 (1 record)             $0.0046
+  now: claude-sonnet-5-5 (1 record)   $0.0014
+  qwen3.8-max                         $0.0073
+  doubao-seed-2.1-pro                 ¥0.0203
+  gpt-5.4                             $0.0091
+  (1 record without a model name: only in the re-priced rows)
+
+Costs are in each provider's own currency; no exchange-rate conversion is applied.
+note: 100 cache-write tokens billed at the base input price; any cache-write premium is not in the data
+note: no cache-read price in the data; cached tokens billed at the input price
+Sources and check dates: tokenhubs show <model>. Estimates, not invoices.
+https://tokenhubs.dev/?model=qwen3.8-max&in=867&out=117&vol=3&unit=month&cache=45&utm_source=cli

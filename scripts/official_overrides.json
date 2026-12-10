@@ -1,0 +1,129 @@
+{
+  "_comment": "Hand-maintained additions that are NOT in the tokenhubs.dev calculator data. Every value here was read on the official page named in source_url on the checked_at date. Edit by hand only after re-reading the official page. Qwen CNY rows: China (Beijing) prices from the CNY page, read 2026-12-11; the USD rows come from the tokenhubs.dev site data (International / Singapore page).",
+  "extra_prices": {
+    "deepseek-flash": [
+      {
+        "currency": "CNY",
+        "period": "peak",
+        "input": 2,
+        "output": 8,
+        "cache_read": 0.04,
+        "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "source_type": "official",
+        "checked_at": "2026-12-10",
+        "note": "Peak: Beijing time Mon-Fri 9:00-12:00 and 14:00-18:00, excluding Chinese public holidays"
+      },
+      {
+        "currency": "CNY",
+        "period": "offpeak",
+        "input": 1,
+        "output": 4,
+        "cache_read": 0.02,
+        "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "source_type": "official",
+        "checked_at": "2026-12-10",
+        "note": "Off-peak: all other hours, weekends and Chinese public holidays (half the peak price)"
+      }
+    ],
+    "deepseek-v4-pro": [
+      {
+        "currency": "CNY",
+        "period": "peak",
+        "input": 9,
+        "output": 27,
+        "cache_read": 0.3,
+        "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "source_type": "official",
+        "checked_at": "2026-12-10",
+        "note": "Peak: Beijing time Mon-Fri 9:00-12:00 and 14:00-18:00, excluding Chinese public holidays"
+      },
+      {
+        "currency": "CNY",
+        "period": "offpeak",
+        "input": 4.5,
+        "output": 13.5,
+        "cache_read": 0.15,
+        "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+        "source_type": "official",
+        "checked_at": "2026-12-10",
+        "note": "Off-peak: all other hours, weekends and Chinese public holidays (half the peak price)"
+      }
+    ],
+    "qwen4-max": [
+      {
+        "currency": "CNY",
+        "period": null,
+        "input": 10,
+        "output": 30,
+        "cache_read": null,
+        "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "source_type": "official",
+        "checked_at": "2026-12-11",
+        "note": "China (Beijing) deployment, CNY page, 0-1M input tokens, no tiers. Cache-hit price not published in the docs"
+      }
+    ],
+    "qwen3.8-max": [
+      {
+        "currency": "CNY",
+        "period": null,
+        "input": 12,
+        "output": 36,
+        "cache_read": null,
+        "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "source_type": "official",
+        "checked_at": "2026-12-11",
+        "note": "China (Beijing) deployment, CNY page, 0-1M input tokens, no tiers. Cache-hit price not published in the docs"
+      }
+    ],
+    "qwen3.8-flash": [
+      {
+        "currency": "CNY",
+        "period": null,
+        "input": 0.8,
+        "output": 2.7,
+        "cache_read": null,
+        "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "source_type": "official",
+        "checked_at": "2026-12-11",
+        "note": "China (Beijing) deployment, CNY page, 0-1M input tokens, no tiers. Cache-hit price not published in the docs"
+      }
+    ],
+    "qwen-plus": [
+      {
+        "currency": "CNY",
+        "period": null,
+        "input": 0.8,
+        "output": 2,
+        "cache_read": null,
+        "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "source_type": "official",
+        "checked_at": "2026-12-11",
+        "note": "China (Beijing) deployment, CNY page, first tier (up to 128K input tokens), non-thinking output; thinking output is 8. 128K-256K: 2.4 in / 20 out (24 thinking); 256K-1M: 4.8 in / 48 out (64 thinking). No cache discount listed"
+      }
+    ],
+    "qwen-flash": [
+      {
+        "currency": "CNY",
+        "period": null,
+        "input": 0.15,
+        "output": 1.5,
+        "cache_read": 0.015,
+        "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "source_type": "official",
+        "checked_at": "2026-12-11",
+        "note": "China (Beijing) deployment, CNY page, first tier (up to 128K input tokens). 128K-256K: 0.6 in / 6 out; 256K-1M: 1.2 in / 12 out. Cache hit = explicit-cache 10% of input per https://help.aliyun.com/zh/model-studio/context-cache (implicit-cache hits are 20%)"
+      }
+    ]
+  },
+  "aliases": {
+    "deepseek-flash": {
+      "names": [
+        "deepseek-v4-flash",
+        "deepseek-v4-flash-vision-exp"
+      ],
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "checked_at": "2026-12-10",
+      "note": "Official page: legacy names are still accepted, served by DeepSeek-V4.1-Flash-1017 and billed at the Flash price"
+    }
+  }
+}

@@ -1,0 +1,859 @@
+{
+ "schema_version": 1,
+ "unit": "per 1M tokens",
+ "description": "Official list prices transcribed from provider pricing pages. Estimates, not invoices.",
+ "generated_from": "tokenhubs.dev calculator data (official-source entries only) + scripts/official_overrides.json",
+ "oldest_checked_at": "2026-12-01",
+ "newest_checked_at": "2026-12-11",
+ "period_rules": {
+  "deepseek": "peak = Mon-Fri 01:00-04:00 and 06:00-10:00 UTC (Beijing 9:00-12:00, 14:00-18:00), excluding Chinese public holidays; all other time is off-peak"
+ },
+ "models": [
+  {
+   "id": "gpt-6.2-sol",
+   "name": "gpt-6.2-sol",
+   "provider": "OpenAI",
+   "aliases": [],
+   "site_ids": {
+    "default": "gpt-6.2-sol"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 2,
+     "output": 10,
+     "cache_read": 0.1,
+     "source_url": "https://platform.openai.com/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Short-context standard tier"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "gpt-6.2-astra",
+   "name": "gpt-6.2-astra",
+   "provider": "OpenAI",
+   "aliases": [],
+   "site_ids": {
+    "default": "gpt-6.2-astra"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 8,
+     "output": 40,
+     "cache_read": 0.4,
+     "source_url": "https://platform.openai.com/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Short-context standard tier"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "gpt-6.1-terra",
+   "name": "gpt-6.1-terra",
+   "provider": "OpenAI",
+   "aliases": [],
+   "site_ids": {
+    "default": "gpt-6.1-terra"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 1,
+     "output": 5,
+     "cache_read": 0.05,
+     "source_url": "https://platform.openai.com/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Short-context standard tier"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "gpt-6-luna",
+   "name": "gpt-6-luna",
+   "provider": "OpenAI",
+   "aliases": [],
+   "site_ids": {
+    "default": "gpt-6-luna"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 0.1,
+     "output": 0.5,
+     "cache_read": 0.01,
+     "source_url": "https://platform.openai.com/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Short-context standard tier"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "gpt-5.4",
+   "name": "gpt-5.4",
+   "provider": "OpenAI",
+   "aliases": [],
+   "site_ids": {
+    "default": "gpt-5.4"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 2.5,
+     "output": 15,
+     "cache_read": 0.25,
+     "source_url": "https://platform.openai.com/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "<272K context tier"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "claude-fable-5-2",
+   "name": "Claude Fable 5.2",
+   "provider": "Anthropic",
+   "aliases": [],
+   "site_ids": {
+    "default": "claude-fable-5-2"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 8,
+     "output": 40,
+     "cache_read": 0.2,
+     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Cache read 0.025x base input"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "provider": "Anthropic",
+   "aliases": [],
+   "site_ids": {
+    "default": "claude-opus-5-5"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 4,
+     "output": 20,
+     "cache_read": 0.2,
+     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Cache read 0.05x base input"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "provider": "Anthropic",
+   "aliases": [],
+   "site_ids": {
+    "default": "claude-sonnet-5-5"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 2,
+     "output": 10,
+     "cache_read": 0.1,
+     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Cache read 0.05x base input"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "name": "Claude Haiku 5.5",
+   "provider": "Anthropic",
+   "aliases": [],
+   "site_ids": {
+    "default": "claude-haiku-5-5"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 0.1,
+     "output": 0.5,
+     "cache_read": 0.01,
+     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Prompts ≤100K tokens ($0.50/$2.50 >100K)"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "gemini-4-carbon",
+   "name": "Gemini 4 Carbon",
+   "provider": "Google Gemini",
+   "aliases": [],
+   "site_ids": {
+    "default": "gemini-4-carbon"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 4,
+     "output": 20,
+     "cache_read": 0.2,
+     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Paid tier"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "gemini-4-argon",
+   "name": "Gemini 4 Argon",
+   "provider": "Google Gemini",
+   "aliases": [],
+   "site_ids": {
+    "default": "gemini-4-argon"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 4,
+     "output": 20,
+     "cache_read": 0.2,
+     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Paid tier"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "provider": "Google Gemini",
+   "aliases": [],
+   "site_ids": {
+    "default": "gemini-4-neon"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 3,
+     "output": 15,
+     "cache_read": 0.15,
+     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Paid tier; thinking tokens billed as output"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "name": "Gemini 4 Hydrogen",
+   "provider": "Google Gemini",
+   "aliases": [],
+   "site_ids": {
+    "default": "gemini-4-hydrogen"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 1.5,
+     "output": 7.5,
+     "cache_read": 0.075,
+     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Paid tier; free tier also available"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "gemini-3.8-flash",
+   "name": "Gemini 3.8 Flash",
+   "provider": "Google Gemini",
+   "aliases": [],
+   "site_ids": {
+    "default": "gemini-3.8-flash"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 0.75,
+     "output": 3.75,
+     "cache_read": 0.075,
+     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Paid tier through 2026-12-31 ($1.50/$7.50 from 2027-01-01)"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "provider": "Google Gemini",
+   "aliases": [],
+   "site_ids": {
+    "default": "gemini-3.5-flash-lite"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 0.3,
+     "output": 2.5,
+     "cache_read": 0.03,
+     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Paid tier; free tier also available"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "deepseek-flash",
+   "name": "deepseek-flash",
+   "provider": "DeepSeek",
+   "aliases": [
+    "deepseek-flash-peak",
+    "deepseek-flash-offpeak",
+    "deepseek-v4-flash",
+    "deepseek-v4-flash-vision-exp"
+   ],
+   "site_ids": {
+    "peak": "deepseek-flash-peak",
+    "offpeak": "deepseek-flash-offpeak"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": "peak",
+     "input": 0.3,
+     "output": 1.2,
+     "cache_read": 0.006,
+     "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Mon–Fri 01–04 & 06–10 UTC (excl. CN holidays)"
+    },
+    {
+     "currency": "USD",
+     "period": "offpeak",
+     "input": 0.15,
+     "output": 0.6,
+     "cache_read": 0.003,
+     "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "50% off peak; nights, weekends & CN holidays"
+    },
+    {
+     "currency": "CNY",
+     "period": "peak",
+     "input": 2,
+     "output": 8,
+     "cache_read": 0.04,
+     "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+     "source_type": "official",
+     "checked_at": "2026-12-10",
+     "note": "Peak: Beijing time Mon-Fri 9:00-12:00 and 14:00-18:00, excluding Chinese public holidays"
+    },
+    {
+     "currency": "CNY",
+     "period": "offpeak",
+     "input": 1,
+     "output": 4,
+     "cache_read": 0.02,
+     "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+     "source_type": "official",
+     "checked_at": "2026-12-10",
+     "note": "Off-peak: all other hours, weekends and Chinese public holidays (half the peak price)"
+    }
+   ],
+   "periods": [
+    "peak",
+    "offpeak"
+   ],
+   "currencies": [
+    "USD",
+    "CNY"
+   ]
+  },
+  {
+   "id": "deepseek-v4-pro",
+   "name": "deepseek-v4-pro",
+   "provider": "DeepSeek",
+   "aliases": [
+    "deepseek-v4-pro-peak",
+    "deepseek-v4-pro-offpeak"
+   ],
+   "site_ids": {
+    "peak": "deepseek-v4-pro-peak",
+    "offpeak": "deepseek-v4-pro-offpeak"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": "peak",
+     "input": 1.32,
+     "output": 3.96,
+     "cache_read": 0.044,
+     "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "Peak UTC windows"
+    },
+    {
+     "currency": "USD",
+     "period": "offpeak",
+     "input": 0.66,
+     "output": 1.98,
+     "cache_read": 0.022,
+     "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "50% off peak"
+    },
+    {
+     "currency": "CNY",
+     "period": "peak",
+     "input": 9,
+     "output": 27,
+     "cache_read": 0.3,
+     "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+     "source_type": "official",
+     "checked_at": "2026-12-10",
+     "note": "Peak: Beijing time Mon-Fri 9:00-12:00 and 14:00-18:00, excluding Chinese public holidays"
+    },
+    {
+     "currency": "CNY",
+     "period": "offpeak",
+     "input": 4.5,
+     "output": 13.5,
+     "cache_read": 0.15,
+     "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+     "source_type": "official",
+     "checked_at": "2026-12-10",
+     "note": "Off-peak: all other hours, weekends and Chinese public holidays (half the peak price)"
+    }
+   ],
+   "periods": [
+    "peak",
+    "offpeak"
+   ],
+   "currencies": [
+    "USD",
+    "CNY"
+   ]
+  },
+  {
+   "id": "grok-4.7",
+   "name": "grok-4.7",
+   "provider": "xAI",
+   "aliases": [],
+   "site_ids": {
+    "default": "grok-4.7"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 2,
+     "output": 6,
+     "cache_read": 0.5,
+     "source_url": "https://docs.x.ai/developers/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "<200K prompt tokens"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "grok-4.3",
+   "name": "grok-4.3",
+   "provider": "xAI",
+   "aliases": [],
+   "site_ids": {
+    "default": "grok-4.3"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 1.25,
+     "output": 2.5,
+     "cache_read": 0.2,
+     "source_url": "https://docs.x.ai/developers/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-01",
+     "note": "<200K prompt tokens"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "glm-5.3-flashx",
+   "name": "GLM-5.3-FlashX",
+   "provider": "Z.ai",
+   "aliases": [],
+   "site_ids": {
+    "default": "glm-5.3-flashx"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 0.37,
+     "output": 1.25,
+     "cache_read": 0.075,
+     "source_url": "https://docs.z.ai/guides/overview/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-03",
+     "note": "Official list, per 1M tokens; cached-input storage listed as limited-time free (checked 2026-12-03)"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "qwen4-max",
+   "name": "Qwen4-Max",
+   "provider": "Alibaba Qwen",
+   "aliases": [],
+   "site_ids": {
+    "default": "qwen4-max"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 1.5,
+     "output": 4.5,
+     "cache_read": null,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "International (Singapore), 0-1M input tokens, no tiers; non-thinking and thinking same price. Cache-hit price not published in the docs (see Model Studio console), so cached input is billed at the full input rate here"
+    },
+    {
+     "currency": "CNY",
+     "period": null,
+     "input": 10,
+     "output": 30,
+     "cache_read": null,
+     "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "China (Beijing) deployment, CNY page, 0-1M input tokens, no tiers. Cache-hit price not published in the docs"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD",
+    "CNY"
+   ]
+  },
+  {
+   "id": "qwen3.8-max",
+   "name": "Qwen3.8-Max",
+   "provider": "Alibaba Qwen",
+   "aliases": [],
+   "site_ids": {
+    "default": "qwen3.8-max"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 2,
+     "output": 6,
+     "cache_read": null,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "International (Singapore), 0-1M input tokens, no tiers. Cache-hit price is not 10% of input and is not published in the docs, so cached input is billed at the full input rate here"
+    },
+    {
+     "currency": "CNY",
+     "period": null,
+     "input": 12,
+     "output": 36,
+     "cache_read": null,
+     "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "China (Beijing) deployment, CNY page, 0-1M input tokens, no tiers. Cache-hit price not published in the docs"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD",
+    "CNY"
+   ]
+  },
+  {
+   "id": "qwen3.8-flash",
+   "name": "Qwen3.8-Flash",
+   "provider": "Alibaba Qwen",
+   "aliases": [],
+   "site_ids": {
+    "default": "qwen3.8-flash"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 0.15,
+     "output": 0.47,
+     "cache_read": null,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "International (Singapore), 0-1M input tokens, no tiers. Cache-hit price is not published in the docs, so cached input is billed at the full input rate here"
+    },
+    {
+     "currency": "CNY",
+     "period": null,
+     "input": 0.8,
+     "output": 2.7,
+     "cache_read": null,
+     "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "China (Beijing) deployment, CNY page, 0-1M input tokens, no tiers. Cache-hit price not published in the docs"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD",
+    "CNY"
+   ]
+  },
+  {
+   "id": "qwen-plus",
+   "name": "Qwen-Plus",
+   "provider": "Alibaba Qwen",
+   "aliases": [],
+   "site_ids": {
+    "default": "qwen-plus"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 0.4,
+     "output": 1.2,
+     "cache_read": null,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "International (Singapore), requests up to 256K input tokens, non-thinking output; thinking-mode output is $4.00. Above 256K: $1.20 in / $3.60 out ($12.00 thinking). No cache discount listed for this model"
+    },
+    {
+     "currency": "CNY",
+     "period": null,
+     "input": 0.8,
+     "output": 2,
+     "cache_read": null,
+     "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "China (Beijing) deployment, CNY page, first tier (up to 128K input tokens), non-thinking output; thinking output is 8. 128K-256K: 2.4 in / 20 out (24 thinking); 256K-1M: 4.8 in / 48 out (64 thinking). No cache discount listed"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD",
+    "CNY"
+   ]
+  },
+  {
+   "id": "qwen-flash",
+   "name": "Qwen-Flash",
+   "provider": "Alibaba Qwen",
+   "aliases": [],
+   "site_ids": {
+    "default": "qwen-flash"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 0.05,
+     "output": 0.4,
+     "cache_read": 0.005,
+     "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "International (Singapore), requests up to 256K input tokens; above 256K: $0.25 in / $2.00 out. Cached = explicit-cache hit at 10% of input per the context-cache docs (implicit-cache hits are 20%)"
+    },
+    {
+     "currency": "CNY",
+     "period": null,
+     "input": 0.15,
+     "output": 1.5,
+     "cache_read": 0.015,
+     "source_url": "https://help.aliyun.com/zh/model-studio/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "China (Beijing) deployment, CNY page, first tier (up to 128K input tokens). 128K-256K: 0.6 in / 6 out; 256K-1M: 1.2 in / 12 out. Cache hit = explicit-cache 10% of input per https://help.aliyun.com/zh/model-studio/context-cache (implicit-cache hits are 20%)"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD",
+    "CNY"
+   ]
+  },
+  {
+   "id": "doubao-seed-2.1-pro",
+   "name": "Doubao Seed 2.1 Pro",
+   "provider": "Volcengine",
+   "aliases": [],
+   "site_ids": {
+    "default": "doubao-seed-2.1-pro"
+   },
+   "prices": [
+    {
+     "currency": "CNY",
+     "period": null,
+     "input": 6,
+     "output": 30,
+     "cache_read": 1.2,
+     "source_url": "https://docs.volcengine.com/docs/ark/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-03",
+     "note": "Official CNY list price, online inference, input 0-1024K tokens, cache hit 1.20 per 1M (checked 2026-12-03)"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "CNY"
+   ]
+  },
+  {
+   "id": "doubao-seed-2.1-turbo",
+   "name": "Doubao Seed 2.1 Turbo",
+   "provider": "Volcengine",
+   "aliases": [],
+   "site_ids": {
+    "default": "doubao-seed-2.1-turbo"
+   },
+   "prices": [
+    {
+     "currency": "CNY",
+     "period": null,
+     "input": 3,
+     "output": 15,
+     "cache_read": 0.6,
+     "source_url": "https://docs.volcengine.com/docs/ark/model-pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-03",
+     "note": "Official CNY list price, online inference, input 0-256K tokens, cache hit 0.60 per 1M (checked 2026-12-03)"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "CNY"
+   ]
+  }
+ ]
+}

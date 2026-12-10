@@ -1,0 +1,4 @@
+Doubao Seed 2.1 Pro (Volcengine), id doubao-seed-2.1-pro
+  CNY: in 6, out 30, cache read 1.2 per 1M
+    official, checked 2026-12-03: https://docs.volcengine.com/docs/ark/model-pricing
+    note: Official CNY list price, online inference, input 0-1024K tokens, cache hit 1.20 per 1M (checked 2026-12-03)

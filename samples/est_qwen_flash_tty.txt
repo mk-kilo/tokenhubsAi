@@ -1,0 +1,12 @@
+Qwen-Flash (Alibaba Qwen)
+  3,000 requests/month x 8,000 in + 1,500 out tokens, cache hit 35%
+
+  Monthly cost: $2.62
+    input      $0.7800
+    cache read $0.0420
+    output     $1.80
+  price/1M: in $0.0500, out $0.4000, cache read $0.0050 | official, checked 2026-12-11 | https://www.alibabacloud.com/help/en/model-studio/model-pricing
+  note: International (Singapore), requests up to 256K input tokens; above 256K: $0.25 in / $2.00 out. Cached = explicit-cache hit at 10% of input per the context-cache docs (implicit-cache hits are 20%)
+
+Estimate from official list prices, not an invoice.
+https://tokenhubs.dev/?model=qwen-flash&in=8000&out=1500&vol=3000&unit=month&cache=35&utm_source=cli

@@ -1,0 +1,46 @@
+# Weekly: regenerate data/ from the tokenhubs.dev calculator data and open a pull request for human review.
+# It never tags, releases or publishes. A maintainer reviews the diff against the provider pages, merges,
+# and releases by hand.
+name: Weekly price refresh
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate data
+        run: python3 scripts/refresh_prices.py --site https://tokenhubs.dev/ | tee refresh.log
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Open pull request if the data changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data src/tokenhubs/data; then echo "No changes."; exit 0; fi
+          branch="price-refresh/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data src/tokenhubs/data
+          git commit -m "Price data refresh $(date -u +%Y-%m-%d)"
+          git push -u origin "$branch"
+          {
+            echo "Automated regeneration from the tokenhubs.dev calculator data. Review before merging:"
+            echo
+            echo "- [ ] each changed price matches its source_url on the provider page"
+            echo "- [ ] checked_at dates are the dates recorded in the site data (not today's date by default)"
+            echo
+            echo '```'
+            cat refresh.log
+            echo '```'
+          } > body.md
+          gh pr create --title "Price data refresh $(date -u +%Y-%m-%d)" --body-file body.md

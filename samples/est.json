@@ -1,0 +1,30 @@
+{
+  "monthly_requests": 3000,
+  "estimates": [
+    {
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "currency": "USD",
+      "period": null,
+      "requests": 3000,
+      "input_tokens": 15600000.0,
+      "cache_read_tokens": 8400000.0,
+      "output_tokens": 4500000,
+      "input_cost": 31.2,
+      "cache_read_cost": 0.8400000000000001,
+      "output_cost": 45.0,
+      "total": 77.03999999999999,
+      "price_per_mtok": {
+        "input": 2,
+        "output": 10,
+        "cache_read": 0.1
+      },
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "source_type": "official",
+      "checked_at": "2026-12-01",
+      "price_note": "Cache read 0.05x base input",
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.18", "hatch-fancy-pypi-readme>=24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tokenhubs"
+version = "0.1.0"
+description = "Dated, sourced LLM API price dataset and a tiny offline CLI: estimate monthly cost, re-price usage logs, count tokens."
+dynamic = ["readme"]
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "mk-kilo" }]
+keywords = ["llm", "pricing", "cost", "tokens", "openai", "anthropic", "gemini", "deepseek", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+tiktoken = ["tiktoken>=0.7"]
+
+[project.urls]
+Homepage = "https://tokenhubs.dev/?utm_source=pypi"
+Source = "https://github.com/mk-kilo/tokenhubsAi"
+Issues = "https://github.com/mk-kilo/tokenhubsAi/issues"
+
+[project.scripts]
+tokenhubs = "tokenhubs.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tokenhubs"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/tokenhubs", "data", "scripts", "tests", "samples", "README.md", "LICENSE", "pyproject.toml"]
+
+# PyPI shows the same README, with tokenhubs.dev links tagged utm_source=pypi instead of github.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = "utm_source=github"
+replacement = "utm_source=pypi"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = "\\]\\(data/SCHEMA.md\\)"
+replacement = "](https://github.com/mk-kilo/tokenhubsAi/blob/main/data/SCHEMA.md)"

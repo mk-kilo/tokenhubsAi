@@ -1,0 +1,12 @@
+src: 7 files, 53,531 characters (skipped: 1 ignored directory)
+  approx tokens: 13,385  (heuristic: ~4 characters or 1 CJK character per token; not a real tokenizer)
+  (install tokenhubs[tiktoken] to count OpenAI models with tiktoken's o200k_base)
+
+Input cost of sending this as one request (output not included):
+  claude-fable-5-2          13,385  approx     $0.1071
+  claude-opus-5-5           13,385  approx     $0.0535
+  claude-sonnet-5-5         13,385  approx     $0.0268
+  claude-haiku-5-5          13,385  approx     $0.0013
+
+Counts for Claude, Gemini, DeepSeek and other non-OpenAI models are approximate.
+https://tokenhubs.dev/?model=claude-fable-5-2&in=13385&out=0&vol=1&unit=month&cache=0&utm_source=cli
