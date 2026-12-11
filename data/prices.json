@@ -296,32 +296,6 @@
    ]
   },
   {
-   "id": "gemini-4-argon",
-   "name": "Gemini 4 Argon",
-   "provider": "Google Gemini",
-   "aliases": [],
-   "site_ids": {
-    "default": "gemini-4-argon"
-   },
-   "prices": [
-    {
-     "currency": "USD",
-     "period": null,
-     "input": 4,
-     "output": 20,
-     "cache_read": 0.2,
-     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-     "source_type": "official",
-     "checked_at": "2026-12-01",
-     "note": "Paid tier"
-    }
-   ],
-   "periods": [],
-   "currencies": [
-    "USD"
-   ]
-  },
-  {
    "id": "gemini-4-neon",
    "name": "Gemini 4 Neon",
    "provider": "Google Gemini",
@@ -680,6 +654,32 @@
      "input": 3,
      "output": 15,
      "cache_read": 0.3,
+     "source_url": "https://platform.kimi.ai/docs/pricing/chat",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "Standard (non-batch) price, 1,048,576-token context; cache writes are billed separately by TTL on the official page (checked 2026-12-11)"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "kimi-k3.1-pro",
+   "name": "Kimi K3.1 Pro",
+   "provider": "Moonshot AI",
+   "aliases": [],
+   "site_ids": {
+    "default": "kimi-k3.1-pro"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 2,
+     "output": 10,
+     "cache_read": 0.2,
      "source_url": "https://platform.kimi.ai/docs/pricing/chat",
      "source_type": "official",
      "checked_at": "2026-12-11",

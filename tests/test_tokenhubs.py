@@ -133,6 +133,29 @@ class TestGpt55KimiGlm(unittest.TestCase):
         self.assertAlmostEqual(e.total, 217.20, places=2)
 
 
+class TestArgonRemovedKimi31Added(unittest.TestCase):
+    def test_argon_removed(self):
+        ids = [m["id"] for m in core.DATA["models"]] if hasattr(core, "DATA") else [m["id"] for m in tokenhubs.list_models()]
+        self.assertNotIn("gemini-4-argon", ids)
+        self.assertIn("gemini-4-carbon", ids)
+
+    def test_kimi_k31_pro_official_row(self):
+        m, _ = tokenhubs.get_model("kimi-k3.1-pro")
+        self.assertEqual(m["provider"], "Moonshot AI")
+        self.assertEqual(m["currencies"], ["USD"])
+        (p,) = m["prices"]
+        self.assertEqual((p["input"], p["output"], p["cache_read"]), (2, 10, 0.2))
+        self.assertEqual((p["source_url"], p["source_type"], p["checked_at"]),
+                         ("https://platform.kimi.ai/docs/pricing/chat", "official", "2026-12-11"))
+        k3, _ = tokenhubs.get_model("kimi-k3")  # Kimi K3 stays listed
+        self.assertEqual(k3["prices"][0]["input"], 3)
+
+    def test_kimi_k31_pro_estimate_and_link(self):
+        e = core.estimate("kimi-k3.1-pro", 8000, 1500, 3000, 0.35)
+        self.assertAlmostEqual(e.total, 77.88, places=2)  # (5200*2 + 2800*0.2 + 1500*10) / 1e6 * 3000
+        self.assertIn("model=kimi-k3.1-pro", core.share_link("kimi-k3.1-pro", 8000, 1500, 3000, "month", 35))
+
+
 class TestQwenAndDoubao(unittest.TestCase):
     QWEN_URL_USD = "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
     QWEN_URL_CNY = "https://help.aliyun.com/zh/model-studio/model-pricing"
