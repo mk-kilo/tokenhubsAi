@@ -53,7 +53,7 @@ No install? Try the web calculator: **[tokenhubs.dev](https://tokenhubs.dev/?utm
 
 ## What is in the data
 
-27 models from OpenAI, Anthropic, Google Gemini, DeepSeek, xAI, Z.ai, Alibaba Qwen and Volcengine (`tokenhubs models`).
+30 models from OpenAI, Anthropic, Google Gemini, DeepSeek, xAI, Z.ai, Moonshot AI, Alibaba Qwen and Volcengine (`tokenhubs models`).
 
 - **Official prices only**, each with `source_url`, `source_type` and `checked_at` (the date a person read the page).
 - **Native currency.** Volcengine Doubao is listed in CNY only, as published. DeepSeek and Qwen are listed in USD and CNY,

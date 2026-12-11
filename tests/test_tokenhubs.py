@@ -113,6 +113,26 @@ class TestEstimate(unittest.TestCase):
             tokenhubs.estimate("gpt-5.4", 1, 1, 1, period="peak")
 
 
+class TestGpt55KimiGlm(unittest.TestCase):
+    def test_added_models_have_official_usd_rows(self):
+        expect = {  # id: (provider, in, out, cache read, source url)
+            "gpt-5.5": ("OpenAI", 5, 30, 0.5, "https://platform.openai.com/docs/models/gpt-5.5"),
+            "kimi-k3": ("Moonshot AI", 3, 15, 0.3, "https://platform.kimi.ai/docs/pricing/chat"),
+            "glm-5.3": ("Z.ai", 1.4, 4.4, 0.26, "https://docs.z.ai/guides/overview/pricing"),
+        }
+        for mid, (prov, i, o, c, url) in expect.items():
+            m, _ = tokenhubs.get_model(mid)
+            self.assertEqual(m["provider"], prov)
+            self.assertEqual(m["currencies"], ["USD"])
+            (p,) = m["prices"]
+            self.assertEqual((p["input"], p["output"], p["cache_read"]), (i, o, c), mid)
+            self.assertEqual((p["source_url"], p["source_type"], p["checked_at"]), (url, "official", "2026-12-11"))
+
+    def test_gpt55_estimate_math(self):
+        e = core.estimate("gpt-5.5", 8000, 1500, 3000, 0.35)
+        self.assertAlmostEqual(e.total, 217.20, places=2)
+
+
 class TestQwenAndDoubao(unittest.TestCase):
     QWEN_URL_USD = "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
     QWEN_URL_CNY = "https://help.aliyun.com/zh/model-studio/model-pricing"
