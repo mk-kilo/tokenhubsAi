@@ -140,6 +140,32 @@
    ]
   },
   {
+   "id": "gpt-5.5",
+   "name": "gpt-5.5",
+   "provider": "OpenAI",
+   "aliases": [],
+   "site_ids": {
+    "default": "gpt-5.5"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 5,
+     "output": 30,
+     "cache_read": 0.5,
+     "source_url": "https://platform.openai.com/docs/models/gpt-5.5",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "Standard tier, prompts up to 272K input tokens; the model page lists 2x input and 1.5x output for the full session above 272K"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
    "id": "claude-fable-5-2",
    "name": "Claude Fable 5.2",
    "provider": "Anthropic",
@@ -250,32 +276,6 @@
    "aliases": [],
    "site_ids": {
     "default": "gemini-4-carbon"
-   },
-   "prices": [
-    {
-     "currency": "USD",
-     "period": null,
-     "input": 4,
-     "output": 20,
-     "cache_read": 0.2,
-     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-     "source_type": "official",
-     "checked_at": "2026-12-01",
-     "note": "Paid tier"
-    }
-   ],
-   "periods": [],
-   "currencies": [
-    "USD"
-   ]
-  },
-  {
-   "id": "gemini-4-argon",
-   "name": "Gemini 4 Argon",
-   "provider": "Google Gemini",
-   "aliases": [],
-   "site_ids": {
-    "default": "gemini-4-argon"
    },
    "prices": [
     {
@@ -588,6 +588,32 @@
    ]
   },
   {
+   "id": "glm-5.3",
+   "name": "GLM-5.3",
+   "provider": "Z.ai",
+   "aliases": [],
+   "site_ids": {
+    "default": "glm-5.3"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 1.4,
+     "output": 4.4,
+     "cache_read": 0.26,
+     "source_url": "https://docs.z.ai/guides/overview/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "Official list, per 1M tokens; cached-input storage listed as limited-time free (checked 2026-12-11)"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
    "id": "glm-5.3-flashx",
    "name": "GLM-5.3-FlashX",
    "provider": "Z.ai",
@@ -606,6 +632,58 @@
      "source_type": "official",
      "checked_at": "2026-12-03",
      "note": "Official list, per 1M tokens; cached-input storage listed as limited-time free (checked 2026-12-03)"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "kimi-k3",
+   "name": "Kimi K3",
+   "provider": "Moonshot AI",
+   "aliases": [],
+   "site_ids": {
+    "default": "kimi-k3"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 3,
+     "output": 15,
+     "cache_read": 0.3,
+     "source_url": "https://platform.kimi.ai/docs/pricing/chat",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "Standard (non-batch) price, 1,048,576-token context; cache writes are billed separately by TTL on the official page (checked 2026-12-11)"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
+   "id": "kimi-k3.1-pro",
+   "name": "Kimi K3.1 Pro",
+   "provider": "Moonshot AI",
+   "aliases": [],
+   "site_ids": {
+    "default": "kimi-k3.1-pro"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 2,
+     "output": 10,
+     "cache_read": 0.2,
+     "source_url": "https://platform.kimi.ai/docs/pricing/chat",
+     "source_type": "official",
+     "checked_at": "2026-12-11",
+     "note": "Standard (non-batch) price, 1,048,576-token context; cache writes are billed separately by TTL on the official page (checked 2026-12-11)"
     }
    ],
    "periods": [],

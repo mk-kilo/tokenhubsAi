@@ -4,12 +4,12 @@ gpt-6.2-astra,gpt-6.2-astra,OpenAI,USD,,8,40,0.4,official,https://platform.opena
 gpt-6.1-terra,gpt-6.1-terra,OpenAI,USD,,1,5,0.05,official,https://platform.openai.com/docs/pricing,2026-12-01,Short-context standard tier
 gpt-6-luna,gpt-6-luna,OpenAI,USD,,0.1,0.5,0.01,official,https://platform.openai.com/docs/pricing,2026-12-01,Short-context standard tier
 gpt-5.4,gpt-5.4,OpenAI,USD,,2.5,15,0.25,official,https://platform.openai.com/docs/pricing,2026-12-01,<272K context tier
+gpt-5.5,gpt-5.5,OpenAI,USD,,5,30,0.5,official,https://platform.openai.com/docs/models/gpt-5.5,2026-12-11,"Standard tier, prompts up to 272K input tokens; the model page lists 2x input and 1.5x output for the full session above 272K"
 claude-fable-5-2,Claude Fable 5.2,Anthropic,USD,,8,40,0.2,official,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-01,Cache read 0.025x base input
 claude-opus-5-5,Claude Opus 5.5,Anthropic,USD,,4,20,0.2,official,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-01,Cache read 0.05x base input
 claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,USD,,2,10,0.1,official,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-01,Cache read 0.05x base input
 claude-haiku-5-5,Claude Haiku 5.5,Anthropic,USD,,0.1,0.5,0.01,official,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-01,Prompts ≤100K tokens ($0.50/$2.50 >100K)
 gemini-4-carbon,Gemini 4 Carbon,Google Gemini,USD,,4,20,0.2,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier
-gemini-4-argon,Gemini 4 Argon,Google Gemini,USD,,4,20,0.2,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier
 gemini-4-neon,Gemini 4 Neon,Google Gemini,USD,,3,15,0.15,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier; thinking tokens billed as output
 gemini-4-hydrogen,Gemini 4 Hydrogen,Google Gemini,USD,,1.5,7.5,0.075,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier; free tier also available
 gemini-3.8-flash,Gemini 3.8 Flash,Google Gemini,USD,,0.75,3.75,0.075,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier through 2026-12-31 ($1.50/$7.50 from 2027-01-01)
@@ -24,7 +24,10 @@ deepseek-v4-pro,deepseek-v4-pro,DeepSeek,CNY,peak,9,27,0.3,official,https://api-
 deepseek-v4-pro,deepseek-v4-pro,DeepSeek,CNY,offpeak,4.5,13.5,0.15,official,https://api-docs.deepseek.com/zh-cn/quick_start/pricing/,2026-12-10,"Off-peak: all other hours, weekends and Chinese public holidays (half the peak price)"
 grok-4.7,grok-4.7,xAI,USD,,2,6,0.5,official,https://docs.x.ai/developers/pricing,2026-12-01,<200K prompt tokens
 grok-4.3,grok-4.3,xAI,USD,,1.25,2.5,0.2,official,https://docs.x.ai/developers/pricing,2026-12-01,<200K prompt tokens
+glm-5.3,GLM-5.3,Z.ai,USD,,1.4,4.4,0.26,official,https://docs.z.ai/guides/overview/pricing,2026-12-11,"Official list, per 1M tokens; cached-input storage listed as limited-time free (checked 2026-12-11)"
 glm-5.3-flashx,GLM-5.3-FlashX,Z.ai,USD,,0.37,1.25,0.075,official,https://docs.z.ai/guides/overview/pricing,2026-12-03,"Official list, per 1M tokens; cached-input storage listed as limited-time free (checked 2026-12-03)"
+kimi-k3,Kimi K3,Moonshot AI,USD,,3,15,0.3,official,https://platform.kimi.ai/docs/pricing/chat,2026-12-11,"Standard (non-batch) price, 1,048,576-token context; cache writes are billed separately by TTL on the official page (checked 2026-12-11)"
+kimi-k3.1-pro,Kimi K3.1 Pro,Moonshot AI,USD,,2,10,0.2,official,https://platform.kimi.ai/docs/pricing/chat,2026-12-11,"Standard (non-batch) price, 1,048,576-token context; cache writes are billed separately by TTL on the official page (checked 2026-12-11)"
 qwen4-max,Qwen4-Max,Alibaba Qwen,USD,,1.5,4.5,,official,https://www.alibabacloud.com/help/en/model-studio/model-pricing,2026-12-11,"International (Singapore), 0-1M input tokens, no tiers; non-thinking and thinking same price. Cache-hit price not published in the docs (see Model Studio console), so cached input is billed at the full input rate here"
 qwen4-max,Qwen4-Max,Alibaba Qwen,CNY,,10,30,,official,https://help.aliyun.com/zh/model-studio/model-pricing,2026-12-11,"China (Beijing) deployment, CNY page, 0-1M input tokens, no tiers. Cache-hit price not published in the docs"
 qwen3.8-max,Qwen3.8-Max,Alibaba Qwen,USD,,2,6,,official,https://www.alibabacloud.com/help/en/model-studio/model-pricing,2026-12-11,"International (Singapore), 0-1M input tokens, no tiers. Cache-hit price is not 10% of input and is not published in the docs, so cached input is billed at the full input rate here"

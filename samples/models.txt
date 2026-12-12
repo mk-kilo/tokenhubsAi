@@ -4,12 +4,12 @@ gpt-6.2-astra            OpenAI                   USD           8         40    
 gpt-6.1-terra            OpenAI                   USD           1          5        0.05  2026-12-01
 gpt-6-luna               OpenAI                   USD         0.1        0.5        0.01  2026-12-01
 gpt-5.4                  OpenAI                   USD         2.5         15        0.25  2026-12-01
+gpt-5.5                  OpenAI                   USD           5         30         0.5  2026-12-11
 claude-fable-5-2         Anthropic                USD           8         40         0.2  2026-12-01
 claude-opus-5-5          Anthropic                USD           4         20         0.2  2026-12-01
 claude-sonnet-5-5        Anthropic                USD           2         10         0.1  2026-12-01
 claude-haiku-5-5         Anthropic                USD         0.1        0.5        0.01  2026-12-01
 gemini-4-carbon          Google Gemini            USD           4         20         0.2  2026-12-01
-gemini-4-argon           Google Gemini            USD           4         20         0.2  2026-12-01
 gemini-4-neon            Google Gemini            USD           3         15        0.15  2026-12-01
 gemini-4-hydrogen        Google Gemini            USD         1.5        7.5       0.075  2026-12-01
 gemini-3.8-flash         Google Gemini            USD        0.75       3.75       0.075  2026-12-01
@@ -24,7 +24,10 @@ deepseek-v4-pro          DeepSeek       peak      CNY           9         27    
 deepseek-v4-pro          DeepSeek       offpeak   CNY         4.5       13.5        0.15  2026-12-10
 grok-4.7                 xAI                      USD           2          6         0.5  2026-12-01
 grok-4.3                 xAI                      USD        1.25        2.5         0.2  2026-12-01
+glm-5.3                  Z.ai                     USD         1.4        4.4        0.26  2026-12-11
 glm-5.3-flashx           Z.ai                     USD        0.37       1.25       0.075  2026-12-03
+kimi-k3                  Moonshot AI              USD           3         15         0.3  2026-12-11
+kimi-k3.1-pro            Moonshot AI              USD           2         10         0.2  2026-12-11
 qwen4-max                Alibaba Qwen             USD         1.5        4.5           -  2026-12-11
 qwen4-max                Alibaba Qwen             CNY          10         30           -  2026-12-11
 qwen3.8-max              Alibaba Qwen             USD           2          6           -  2026-12-11
@@ -38,5 +41,5 @@ qwen-flash               Alibaba Qwen             CNY        0.15        1.5    
 doubao-seed-2.1-pro      Volcengine               CNY           6         30         1.2  2026-12-03
 doubao-seed-2.1-turbo    Volcengine               CNY           3         15         0.6  2026-12-03
 
-27 models. Prices per 1M tokens from official provider pages, checked 2026-12-01 to 2026-12-11.
+30 models. Prices per 1M tokens from official provider pages, checked 2026-12-01 to 2026-12-11.
 Source URL per price: tokenhubs show <model>
