@@ -1,11 +1,12 @@
 model,name,provider,currency,period,input_per_mtok,output_per_mtok,cache_read_per_mtok,source_type,source_url,checked_at,note
 gpt-6.2-sol,gpt-6.2-sol,OpenAI,USD,,2,10,0.1,official,https://platform.openai.com/docs/pricing,2026-12-01,Short-context standard tier
-gpt-6.2-astra,gpt-6.2-astra,OpenAI,USD,,8,40,0.4,official,https://platform.openai.com/docs/pricing,2026-12-01,Short-context standard tier
+gpt-6.3-astra,gpt-6.3-astra,OpenAI,USD,,8,40,0.4,official,https://developers.openai.com/api/docs/pricing,2026-12-13,"Standard tier, prompts up to 272K input tokens; the model page lists $16.00 input, $0.80 cached input and $60.00 output for the full request above 272K"
+gpt-6.2-astra,gpt-6.2-astra,OpenAI,USD,,8,40,0.4,official,https://developers.openai.com/api/docs/models/gpt-6.2-astra,2026-12-13,"Standard tier, prompts up to 272K input tokens; the model page lists input and cache rates doubled and output at 1.5x for the full request above 272K"
 gpt-6.1-terra,gpt-6.1-terra,OpenAI,USD,,1,5,0.05,official,https://platform.openai.com/docs/pricing,2026-12-01,Short-context standard tier
 gpt-6-luna,gpt-6-luna,OpenAI,USD,,0.1,0.5,0.01,official,https://platform.openai.com/docs/pricing,2026-12-01,Short-context standard tier
 gpt-5.4,gpt-5.4,OpenAI,USD,,2.5,15,0.25,official,https://platform.openai.com/docs/pricing,2026-12-01,<272K context tier
 gpt-5.5,gpt-5.5,OpenAI,USD,,5,30,0.5,official,https://platform.openai.com/docs/models/gpt-5.5,2026-12-11,"Standard tier, prompts up to 272K input tokens; the model page lists 2x input and 1.5x output for the full session above 272K"
-claude-fable-5-2,Claude Fable 5.2,Anthropic,USD,,8,40,0.2,official,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-01,Cache read 0.025x base input
+claude-fable-5-2,Claude Fable 5.2,Anthropic,USD,,8,40,0.2,official,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-13,Cache read 0.025x base input
 claude-opus-5-5,Claude Opus 5.5,Anthropic,USD,,4,20,0.2,official,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-01,Cache read 0.05x base input
 claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,USD,,2,10,0.1,official,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-01,Cache read 0.05x base input
 claude-haiku-5-5,Claude Haiku 5.5,Anthropic,USD,,0.1,0.5,0.01,official,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-01,Prompts ≤100K tokens ($0.50/$2.50 >100K)

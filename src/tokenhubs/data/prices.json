@@ -4,7 +4,7 @@
  "description": "Official list prices transcribed from provider pricing pages. Estimates, not invoices.",
  "generated_from": "tokenhubs.dev calculator data (official-source entries only) + scripts/official_overrides.json",
  "oldest_checked_at": "2026-12-01",
- "newest_checked_at": "2026-12-11",
+ "newest_checked_at": "2026-12-13",
  "period_rules": {
   "deepseek": "peak = Mon-Fri 01:00-04:00 and 06:00-10:00 UTC (Beijing 9:00-12:00, 14:00-18:00), excluding Chinese public holidays; all other time is off-peak"
  },
@@ -36,6 +36,32 @@
    ]
   },
   {
+   "id": "gpt-6.3-astra",
+   "name": "gpt-6.3-astra",
+   "provider": "OpenAI",
+   "aliases": [],
+   "site_ids": {
+    "default": "gpt-6.3-astra"
+   },
+   "prices": [
+    {
+     "currency": "USD",
+     "period": null,
+     "input": 8,
+     "output": 40,
+     "cache_read": 0.4,
+     "source_url": "https://developers.openai.com/api/docs/pricing",
+     "source_type": "official",
+     "checked_at": "2026-12-13",
+     "note": "Standard tier, prompts up to 272K input tokens; the model page lists $16.00 input, $0.80 cached input and $60.00 output for the full request above 272K"
+    }
+   ],
+   "periods": [],
+   "currencies": [
+    "USD"
+   ]
+  },
+  {
    "id": "gpt-6.2-astra",
    "name": "gpt-6.2-astra",
    "provider": "OpenAI",
@@ -50,10 +76,10 @@
      "input": 8,
      "output": 40,
      "cache_read": 0.4,
-     "source_url": "https://platform.openai.com/docs/pricing",
+     "source_url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
      "source_type": "official",
-     "checked_at": "2026-12-01",
-     "note": "Short-context standard tier"
+     "checked_at": "2026-12-13",
+     "note": "Standard tier, prompts up to 272K input tokens; the model page lists input and cache rates doubled and output at 1.5x for the full request above 272K"
     }
    ],
    "periods": [],
@@ -182,7 +208,7 @@
      "cache_read": 0.2,
      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
      "source_type": "official",
-     "checked_at": "2026-12-01",
+     "checked_at": "2026-12-13",
      "note": "Cache read 0.025x base input"
     }
    ],
