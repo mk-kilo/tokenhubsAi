@@ -76,10 +76,10 @@
      "input": 8,
      "output": 40,
      "cache_read": 0.4,
-     "source_url": "https://platform.openai.com/docs/pricing",
+     "source_url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
      "source_type": "official",
-     "checked_at": "2026-12-01",
-     "note": "Short-context standard tier"
+     "checked_at": "2026-12-13",
+     "note": "Standard tier, prompts up to 272K input tokens; the model page lists input and cache rates doubled and output at 1.5x for the full request above 272K"
     }
    ],
    "periods": [],
@@ -208,7 +208,7 @@
      "cache_read": 0.2,
      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
      "source_type": "official",
-     "checked_at": "2026-12-01",
+     "checked_at": "2026-12-13",
      "note": "Cache read 0.025x base input"
     }
    ],
