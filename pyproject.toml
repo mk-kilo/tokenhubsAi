@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tokenhubs"
-version = "0.1.1"
+version = "0.1.2"
 description = "Dated, sourced LLM API price dataset and a tiny offline CLI: estimate monthly cost, re-price usage logs, count tokens."
 dynamic = ["readme"]
 requires-python = ">=3.9"
@@ -27,7 +27,8 @@ dependencies = []
 tiktoken = ["tiktoken>=0.7"]
 
 [project.urls]
-Homepage = "https://tokenhubs.dev/?utm_source=pypi"
+Homepage = "https://tokenhubs.dev"
+Documentation = "https://tokenhubs.dev"
 Source = "https://github.com/mk-kilo/tokenhubsAi"
 Issues = "https://github.com/mk-kilo/tokenhubsAi/issues"
 
