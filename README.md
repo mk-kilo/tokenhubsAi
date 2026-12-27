@@ -9,6 +9,8 @@ interactive front end for this data: compare models, change the workload, share 
 - `tokenhubs count`: count tokens in a file, folder or stdin and show the input cost per model
 - `data/prices.json` / `data/prices.csv`: use the data directly, no install ([schema](data/SCHEMA.md))
 
+For pull requests, try the [offline GitHub Actions budget check](actions/budget/README.md) with a monthly limit and an optional failure gate. [Example summary](actions/budget/example.md).
+
 Offline, no telemetry, no dependencies (Python 3.9+).
 
 ```bash

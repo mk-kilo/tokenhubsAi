@@ -1,0 +1,72 @@
+name: TokenHubs Offline LLM Budget Check
+description: Compare a monthly API token workload with a budget using dated, bundled list prices.
+branding:
+  icon: dollar-sign
+  color: blue
+inputs:
+  model:
+    description: Canonical tokenhubs model ID.
+    required: true
+  input-tokens:
+    description: Total input tokens per request, including reads.
+    required: true
+  output-tokens:
+    description: Billable output tokens per request.
+    required: true
+  requests:
+    description: Monthly request count.
+    required: true
+  cache-percent:
+    description: Percentage of input read from cache (0 to 100).
+    default: '0'
+  budget:
+    description: Monthly limit in the selected currency.
+    required: true
+  currency:
+    description: USD or CNY, with no conversion.
+    default: USD
+  period:
+    description: Required peak or offpeak for time-based prices. Otherwise omit.
+    default: ''
+  fail-on-exceed:
+    description: Fail the step only when cost strictly exceeds budget.
+    default: 'false'
+  include-link:
+    description: Include a calculator URL with shareable workload parameters.
+    default: 'false'
+outputs:
+  cost:
+    description: Exact monthly estimate in the selected currency.
+    value: ${{ steps.calculate.outputs.cost }}
+  currency:
+    description: Currency code of both cost and budget.
+    value: ${{ steps.calculate.outputs.currency }}
+  exceeded:
+    description: Lowercase true or false.
+    value: ${{ steps.calculate.outputs.exceeded }}
+  report:
+    description: JSON with decimal strings, assumptions, source and decision.
+    value: ${{ steps.calculate.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - id: calculate
+      shell: bash
+      env:
+        TH_MODEL: ${{ inputs.model }}
+        TH_INPUT: ${{ inputs.input-tokens }}
+        TH_OUTPUT: ${{ inputs.output-tokens }}
+        TH_REQUESTS: ${{ inputs.requests }}
+        TH_CACHE: ${{ inputs.cache-percent }}
+        TH_BUDGET: ${{ inputs.budget }}
+        TH_CURRENCY: ${{ inputs.currency }}
+        TH_PERIOD: ${{ inputs.period }}
+        TH_FAIL: ${{ inputs.fail-on-exceed }}
+        TH_LINK: ${{ inputs.include-link }}
+      run: python3 -I -S "$GITHUB_ACTION_PATH/check.py"
+    - name: Enforce budget
+      if: steps.calculate.outputs.exceeded == 'true' && inputs.fail-on-exceed == 'true'
+      shell: bash
+      run: |
+        echo "::error::Estimated monthly token cost exceeds budget. See job summary."
+        exit 1
