@@ -161,6 +161,12 @@ The MCP server is included in `tokenhubs` 0.2.0 and later on PyPI. Alternatively
 `python3 scripts/build_mcp_data.py path/to/tokenhubs.dev-index.html` regenerates the MCP price snapshot from the
 tokenhubs.dev calculator page.
 
+### Glama
+
+On the [tokenhubs Glama listing](https://glama.ai/mcp/servers/mk-kilo/tokenhubsAi), you can browse the server's tools and check its quality score, or test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
+
+[![mk-kilo/tokenhubsAi MCP server](https://glama.ai/mcp/servers/mk-kilo/tokenhubsAi/badges/score.svg)](https://glama.ai/mcp/servers/mk-kilo/tokenhubsAi)
+
 ## Python
 
 ```python
