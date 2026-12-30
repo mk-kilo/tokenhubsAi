@@ -130,7 +130,7 @@ Every result says it is based on bundled published official list prices, not liv
 Add it to Claude Code:
 
 ```bash
-claude mcp add tokenhubs -- uvx --from "git+https://github.com/mk-kilo/tokenhubsAi@feature/mcp-server" tokenhubs-mcp
+claude mcp add tokenhubs -- uvx --from tokenhubs tokenhubs-mcp
 ```
 
 Cursor (`~/.cursor/mcp.json`) and Claude Desktop (`claude_desktop_config.json`):
@@ -140,7 +140,7 @@ Cursor (`~/.cursor/mcp.json`) and Claude Desktop (`claude_desktop_config.json`):
   "mcpServers": {
     "tokenhubs": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/mk-kilo/tokenhubsAi@feature/mcp-server", "tokenhubs-mcp"]
+      "args": ["--from", "tokenhubs", "tokenhubs-mcp"]
     }
   }
 }
@@ -151,11 +151,11 @@ Codex (`~/.codex/config.toml`):
 ```toml
 [mcp_servers.tokenhubs]
 command = "uvx"
-args = ["--from", "git+https://github.com/mk-kilo/tokenhubsAi@feature/mcp-server", "tokenhubs-mcp"]
+args = ["--from", "tokenhubs", "tokenhubs-mcp"]
 ```
 
-The `git+` source is needed until a release that includes the MCP server is on PyPI; after that,
-`uvx --from tokenhubs tokenhubs-mcp` (or `pip install tokenhubs`, then `tokenhubs-mcp`) works. From a checkout:
+The MCP server is included in `tokenhubs` 0.2.0 and later on PyPI. Alternatively, `pip install tokenhubs`
+(or `pipx install tokenhubs`), then run `tokenhubs-mcp`. From a checkout:
 `PYTHONPATH=src python -m tokenhubs.mcp`.
 
 `python3 scripts/build_mcp_data.py path/to/tokenhubs.dev-index.html` regenerates the MCP price snapshot from the

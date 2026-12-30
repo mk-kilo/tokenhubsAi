@@ -15,7 +15,7 @@ from .core import (
     stale_prices,
 )
 
-__version__ = "0.1.2"
+__version__ = "0.2.0"
 
 __all__ = [
     "Estimate", "RepriceResult", "UsageTotals", "UnknownModelError", "data_info", "estimate", "get_model",
