@@ -336,6 +336,8 @@ def build_parser() -> argparse.ArgumentParser:
     common(ml, link=False)
     ml.set_defaults(func=cmd_models)
 
+    sub.add_parser("mcp", help="run the MCP server over stdio (for Claude Code, Cursor, Codex)")
+
     s = sub.add_parser("show", help="prices, sources and check dates for one model")
     s.add_argument("model")
     s.add_argument("--json", action="store_true")
@@ -346,6 +348,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[List[str]] = None) -> int:
     ap = build_parser()
     args = ap.parse_args(argv)
+    if args.cmd == "mcp":
+        from .mcp import serve
+        return serve()
     if not getattr(args, "func", None):
         ap.print_help()
         return 0

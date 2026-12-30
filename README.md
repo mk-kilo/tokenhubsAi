@@ -7,6 +7,7 @@ interactive front end for this data: compare models, change the workload, share 
 - `tokenhubs est`: monthly cost for a workload (same inputs as tokenhubs.dev share links)
 - `tokenhubs reprice`: price your real usage log (OpenAI- or Anthropic-style `usage` objects) at other models
 - `tokenhubs count`: count tokens in a file, folder or stdin and show the input cost per model
+- `tokenhubs mcp`: MCP server for Claude Code, Cursor and Codex (see below)
 - `data/prices.json` / `data/prices.csv`: use the data directly, no install ([schema](data/SCHEMA.md))
 
 Offline, no telemetry, no dependencies (Python 3.9+).
@@ -105,6 +106,60 @@ package's bundled prices if one of them has been updated since. The web calculat
 (USD when the provider publishes USD, otherwise the provider's own, e.g. CNY for Doubao). If you ask for another
 currency (for example `--currency CNY` on DeepSeek), no link is printed and a line says why, because the page's total
 would be in a different currency and would not match; no exchange rate is applied anywhere.
+
+## MCP server (Claude Code, Cursor, Codex)
+
+`tokenhubs mcp` (also installed as `tokenhubs-mcp`) runs a small [Model Context Protocol](https://modelcontextprotocol.io)
+server over stdio, so an editor or coding agent can estimate LLM API costs directly. Standard library only, offline,
+read-only. It prices workloads the way the tokenhubs.dev calculator does, from a bundled snapshot of that calculator's
+official list prices (`src/tokenhubs/data/mcp_prices.json`, including Claude Sonnet 5.6 and Claude Opus 5.6), with the
+calculator's official Batch multipliers and long-context tiers.
+
+Tools:
+
+- `estimate_monthly_cost`: `model`, `input_tokens_per_req`, `output_tokens_per_req`, `volume`, `unit` (`day` or `month`),
+  `cache_read_pct`, optional `cache_write_pct`, `batch`, `effective_date` (`current`, `2027-01`, `2027-01-12`, ...).
+  Returns the monthly breakdown (uncached input, cache read, cache write, output, total) and a prefilled
+  `https://tokenhubs.dev/?model=...&in=...&out=...&vol=...&unit=...&cache=...` link.
+- `compare_models`: the same workload across a list of `models` (default: common coding/agent models), ranked by
+  monthly total, each with its calculator link.
+- `list_models`: model ids, providers and bundled list prices.
+
+Every result says it is based on bundled published official list prices, not live quotes.
+
+Add it to Claude Code:
+
+```bash
+claude mcp add tokenhubs -- uvx --from "git+https://github.com/mk-kilo/tokenhubsAi@feature/mcp-server" tokenhubs-mcp
+```
+
+Cursor (`~/.cursor/mcp.json`) and Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "tokenhubs": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/mk-kilo/tokenhubsAi@feature/mcp-server", "tokenhubs-mcp"]
+    }
+  }
+}
+```
+
+Codex (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.tokenhubs]
+command = "uvx"
+args = ["--from", "git+https://github.com/mk-kilo/tokenhubsAi@feature/mcp-server", "tokenhubs-mcp"]
+```
+
+The `git+` source is needed until a release that includes the MCP server is on PyPI; after that,
+`uvx --from tokenhubs tokenhubs-mcp` (or `pip install tokenhubs`, then `tokenhubs-mcp`) works. From a checkout:
+`PYTHONPATH=src python -m tokenhubs.mcp`.
+
+`python3 scripts/build_mcp_data.py path/to/tokenhubs.dev-index.html` regenerates the MCP price snapshot from the
+tokenhubs.dev calculator page.
 
 ## Python
 

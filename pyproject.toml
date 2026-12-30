@@ -34,6 +34,7 @@ Issues = "https://github.com/mk-kilo/tokenhubsAi/issues"
 
 [project.scripts]
 tokenhubs = "tokenhubs.cli:main"
+tokenhubs-mcp = "tokenhubs.mcp:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tokenhubs"]
