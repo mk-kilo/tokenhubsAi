@@ -9,6 +9,8 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 from urllib.parse import quote
 
+from .schedule import apply_scheduled_model, apply_scheduled_price, utc_today
+
 _DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "prices.json")
 _DATA: Optional[Dict[str, Any]] = None
 
@@ -52,11 +54,15 @@ def _index() -> Dict[str, Tuple[Dict[str, Any], Optional[str]]]:
 
 
 def get_model(name: str) -> Tuple[Dict[str, Any], Optional[str]]:
-    """Return (model record, period implied by the name or None). Raises UnknownModelError."""
+    """Return (model record, period implied by the name or None). Raises UnknownModelError.
+
+    Prices on the returned record are the rates in effect on today's UTC date.
+    """
     hit = _index().get(_norm(name))
     if hit is None:
         raise UnknownModelError("unknown model %r (run `tokenhubs models` to list ids)" % name)
-    return hit
+    model, implied = hit
+    return apply_scheduled_model(model), implied
 
 
 def list_models(provider: Optional[str] = None) -> List[Dict[str, Any]]:
@@ -64,7 +70,7 @@ def list_models(provider: Optional[str] = None) -> List[Dict[str, Any]]:
     if provider:
         p = provider.lower()
         ms = [m for m in ms if p in m["provider"].lower()]
-    return list(ms)
+    return [apply_scheduled_model(m) for m in ms]
 
 
 def data_info() -> Dict[str, Any]:
@@ -80,8 +86,7 @@ def data_info() -> Dict[str, Any]:
 
 
 def _today() -> _dt.date:
-    env = os.environ.get("TOKENHUBS_TODAY")  # for tests and reproducible output
-    return _dt.date.fromisoformat(env) if env else _dt.date.today()
+    return utc_today()  # UTC, same calendar day as tokenhubs.dev and the MCP server
 
 
 def _pick_price(model: Dict[str, Any], period: Optional[str], currency: Optional[str]) -> Dict[str, Any]:
@@ -102,7 +107,7 @@ def _pick_price(model: Dict[str, Any], period: Optional[str], currency: Optional
         prices = [p for p in prices if p["period"] == want]
     elif period:
         raise ValueError("%s has a single price; it has no peak/off-peak periods" % model["id"])
-    return prices[0]
+    return apply_scheduled_price(model["id"], prices[0])
 
 
 @dataclass

@@ -78,6 +78,9 @@ class TestEstimate(unittest.TestCase):
         cached = est(model="gemini-3.8-flash", input_tokens_per_req=1000000, output_tokens_per_req=0, volume=1,
                      cache_read_pct=100, effective_date="2027-01-01")
         self.assertAlmostEqual(cached["monthly_total"], 0.15)
+        self.assertIn("from 2027-01-01", jan["price_note"])
+        self.assertNotIn("price changes 2027-01-01", jan["price_note"])
+        self.assertIn("price changes 2027-01-01", now["price_note"])
 
     def test_gemini_4_cache_writes_from_2027_01_12(self):
         # tokenhubs.dev /2027-pricing example: Carbon, 4,500 requests, 12,000 in, 1,200 out, 40% hits, 20% writes
@@ -152,6 +155,19 @@ class TestListModels(unittest.TestCase):
         self.assertIn("claude-opus-5-6", ids)
         self.assertEqual(r["count"], len(ids))
         self.assertTrue(all(m["provider"] == "Anthropic" for m in list_models({"provider": "anthropic"})["models"]))
+
+    def test_list_uses_utc_effective_flash_price(self):
+        with mock.patch.dict(os.environ, TODAY):
+            before = [m for m in list_models({})["models"] if m["id"] == "gemini-3.8-flash"][0]
+            listed_before = list_models({})
+        self.assertEqual((before["input"], before["output"], before["cache_read"]), (0.75, 3.75, 0.075))
+        self.assertTrue(any("from 2027-01-01" in n for n in listed_before["dated_changes"]))
+        with mock.patch.dict(os.environ, {"TOKENHUBS_TODAY": "2027-01-01"}):
+            after = [m for m in list_models({})["models"] if m["id"] == "gemini-3.8-flash"][0]
+            listed_after = list_models({})
+        self.assertEqual((after["input"], after["output"], after["cache_read"]), (1.5, 7.5, 0.15))
+        self.assertEqual(listed_after["price_date"], "2027-01-01")
+        self.assertTrue(any("from 2027-01-01" in n and "was $0.75" in n for n in listed_after["dated_changes"]))
 
 
 def rpc_session(lines):

@@ -15,6 +15,9 @@ import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import quote
 
+from .schedule import (FLASH_ID, GEMINI_4_IDS, GEMINI_4_MIN_INPUT, GEMINI_4_WRITE_DATE,
+                       GEMINI_4_WRITE_MULTIPLIER, flash_note, flash_rates, flash_schedule, usd, utc_today)
+
 _DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "mcp_prices.json")
 _DATA: Optional[Dict[str, Any]] = None
 
@@ -22,11 +25,6 @@ SITE_BASE = "https://tokenhubs.dev/"
 MTOK = 1_000_000
 BASIS = ("Based on bundled published official list prices (the prices shown by the tokenhubs.dev calculator). "
          "Not live quotes, not measured or benchmarked. Estimates, not invoices.")
-
-GEMINI_4_IDS = ("gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen")
-GEMINI_4_WRITE_DATE = "2027-01-12"
-GEMINI_4_WRITE_MULTIPLIER = 1.25   # each eligible Standard write costs 1.25x the input price in total
-GEMINI_4_MIN_INPUT = 4096         # Google requires at least 4,096 input tokens for implicit caching
 
 DEFAULT_COMPARE = ["claude-sonnet-5-6", "claude-opus-5-6", "claude-haiku-5-5", "gpt-5.5", "gpt-6.2-sol",
                    "gemini-4-hydrogen", "gemini-3.8-flash", "deepseek-flash-peak"]
@@ -81,8 +79,7 @@ def resolve(name: Any) -> Dict[str, Any]:
 
 
 def _today() -> _dt.date:
-    env = os.environ.get("TOKENHUBS_TODAY")
-    return _dt.date.fromisoformat(env) if env else _dt.datetime.now(_dt.timezone.utc).date()
+    return utc_today()
 
 
 def resolve_date(effective_date: Any) -> Tuple[str, _dt.date]:
@@ -145,10 +142,9 @@ def parse_workload(args: Dict[str, Any]) -> Dict[str, Any]:
 
 def _rates(m: Dict[str, Any], w: Dict[str, Any], notes: List[str]) -> Dict[str, Any]:
     inp, out, cr = m["input"], m["output"], m.get("cache_read")
-    if m["id"] == "gemini-3.8-flash":
-        sched = _load()["gemini_3_8_flash_schedule"]
-        r = sched["from_change_date"] if w["price_date"] >= sched["change_date"] else sched["before"]
-        inp, out, cr = r["in"], r["out"], r["cache"]
+    if m["id"] == FLASH_ID:
+        r = flash_rates(_dt.date.fromisoformat(w["price_date"]))
+        inp, out, cr = r["input"], r["output"], r["cache_read"]
     long_applied = False
     lg = m.get("long")
     if lg:
@@ -255,7 +251,9 @@ def price(m: Dict[str, Any], w: Dict[str, Any]) -> Dict[str, Any]:
                            "cache_write": _r(write_tok), "output": _r(out_tok)},
         "monthly_cost": {k: _r(v) for k, v in costs.items()},
         "monthly_total": _r(total),
-        "source_url": m["source_url"], "checked_at": m["checked_at"], "price_note": m.get("note", ""),
+        "source_url": m["source_url"], "checked_at": m["checked_at"],
+        "price_note": (flash_note(_dt.date.fromisoformat(w["price_date"]), m.get("note", ""))
+                       if m["id"] == FLASH_ID else m.get("note", "")),
         "calculator_url": url,
         "notes": notes,
     }
@@ -321,12 +319,28 @@ def list_models(args: Dict[str, Any]) -> Dict[str, Any]:
     if provider is not None and not isinstance(provider, str):
         raise McpInputError("provider must be a string")
     rows = []
+    day = _today()
     for m in _load()["models"]:
         if provider and provider.lower() not in m["provider"].lower():
             continue
+        inp, out, cr = m["input"], m["output"], m.get("cache_read")
+        if m["id"] == FLASH_ID:
+            rates = flash_rates(day)
+            inp, out, cr = rates["input"], rates["output"], rates["cache_read"]
         rows.append({"id": m["id"], "name": m["name"], "provider": m["provider"], "currency": m["currency"],
-                     "input": m["input"], "output": m["output"], "cache_read": m.get("cache_read"),
+                     "input": inp, "output": out, "cache_read": cr,
                      "batch_multiplier": m.get("batch"), "checked_at": m["checked_at"], "source_url": m["source_url"]})
+    sched = flash_schedule()
+    before, after = sched["before"], sched["from_change_date"]
+    if day.isoformat() >= sched["change_date"]:
+        flash_change = ("gemini-3.8-flash: %s/%s from %s (was %s/%s through the day before)" % (
+            usd(after["in"]), usd(after["out"]), sched["change_date"], usd(before["in"]), usd(before["out"])))
+    else:
+        flash_change = ("gemini-3.8-flash: %s/%s through the day before %s, %s/%s from %s" % (
+            usd(before["in"]), usd(before["out"]), sched["change_date"],
+            usd(after["in"]), usd(after["out"]), sched["change_date"]))
+    dated = [flash_change,
+             "gemini-4-carbon/neon/hydrogen: eligible Standard cache writes cost 1.25x input from %s"
+             % GEMINI_4_WRITE_DATE]
     return {"basis": BASIS, "unit": "per 1M tokens", "count": len(rows), "models": rows,
-            "dated_changes": ["gemini-3.8-flash: $0.75/$3.75 through 2026-12-31, $1.50/$7.50 from 2027-01-01",
-                              "gemini-4-carbon/neon/hydrogen: eligible Standard cache writes cost 1.25x input from 2027-01-12"]}
+            "price_date": day.isoformat(), "dated_changes": dated}

@@ -65,6 +65,11 @@ No install? Try the web calculator: **[tokenhubs.dev](https://tokenhubs.dev/?utm
   (peak = Mon–Fri 01:00–04:00 and 06:00–10:00 UTC, i.e. Beijing 9:00–12:00 and 14:00–18:00, excluding Chinese public holidays).
 - Long-context tiers, batch discounts and cache-write premiums are not modelled. Qwen's input-token tiers are per request:
   the first tier is listed and the other tiers are written in the price's `note`.
+- **Scheduled list prices** follow the UTC calendar date, the same rule as tokenhubs.dev and `tokenhubs mcp`.
+  Gemini 3.8 Flash is $0.75 / $3.75 / $0.075 per 1M tokens through 2026-12-31 and $1.50 / $7.50 / $0.15 from 2027-01-01.
+  `est`, `reprice`, `count`, `models` and `show` all use the rate in effect on that UTC date. Gemini 4 Hydrogen list
+  prices do not change on that date; Gemini 4 Standard cache writes at 1.25x input from 2027-01-12 are modelled by the
+  MCP server (`cache_write_pct`), not by the CLI.
 
 The CLI prints a warning when a price it uses was checked more than 30 days ago.
 
