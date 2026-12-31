@@ -22,6 +22,7 @@ _DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "m
 _DATA: Optional[Dict[str, Any]] = None
 
 SITE_BASE = "https://tokenhubs.dev/"
+SITE_MAX_CACHE_PCT = 100  # tokenhubs.dev snaps cache to 5% steps and allows 0-100
 MTOK = 1_000_000
 BASIS = ("Based on bundled published official list prices (the prices shown by the tokenhubs.dev calculator). "
          "Not live quotes, not measured or benchmarked. Estimates, not invoices.")
@@ -133,11 +134,16 @@ def parse_workload(args: Dict[str, Any]) -> Dict[str, Any]:
     if read + write > 100 + 1e-9:
         raise McpInputError("cache_read_pct + cache_write_pct cannot exceed 100")
     batch = _bool(args, "batch", False)
+    tier = args.get("tier") or "auto"
+    if isinstance(tier, str):
+        tier = tier.strip().lower()
+    if tier not in ("auto", "standard", "long"):
+        raise McpInputError("tier must be 'auto', 'standard' or 'long'")
     label, day = resolve_date(args.get("effective_date"))
     monthly = vol * 30 if unit == "day" else vol
     return {"input_tokens_per_req": inp, "output_tokens_per_req": out, "volume": vol, "unit": unit,
             "monthly_requests": monthly, "cache_read_pct": read, "cache_write_pct": write, "batch": batch,
-            "effective_date": label, "price_date": day.isoformat()}
+            "tier": tier, "effective_date": label, "price_date": day.isoformat()}
 
 
 def _rates(m: Dict[str, Any], w: Dict[str, Any], notes: List[str]) -> Dict[str, Any]:
@@ -149,7 +155,10 @@ def _rates(m: Dict[str, Any], w: Dict[str, Any], notes: List[str]) -> Dict[str, 
     lg = m.get("long")
     if lg:
         t = w["input_tokens_per_req"]
-        if (t >= lg["th"]) if lg.get("ge") else (t > lg["th"]):
+        long_by_tokens = (t >= lg["th"]) if lg.get("ge") else (t > lg["th"])
+        tier = w.get("tier") or "auto"
+        # Same rule as tokenhubs.dev: auto uses the prompt length; standard/long force the tier.
+        if tier == "long" or (tier != "standard" and long_by_tokens):
             inp, out = lg["in"], lg["out"]
             cr = lg["cached"] if lg.get("cached") is not None else cr
             long_applied = True
@@ -174,17 +183,34 @@ def _site_num(v: float) -> str:
     return str(int(round(v))) if abs(v - round(v)) < 1e-9 or v >= 1000 else ("%.6f" % v).rstrip("0").rstrip(".")
 
 
+def site_cache_pct(cache_pct: float) -> int:
+    """Cache percent tokenhubs.dev applies: nearest 5% (JS Math.round), capped at 100."""
+    cache = min(float(SITE_MAX_CACHE_PCT), max(0.0, float(cache_pct)))
+    return int(min(SITE_MAX_CACHE_PCT, math.floor(cache / 5.0 + 0.5) * 5))
+
+
 def calculator_url(model_id: str, w: Dict[str, Any]) -> Tuple[str, List[str]]:
+    """tokenhubs.dev share link for this workload.
+
+    Query params match the live calculator: model, in, out, vol, unit, cache, and
+    optionally batch=1 and tier=standard|long. Workload values are always written
+    because the site's page defaults (1500 in / 400 out / 500 per day) differ from
+    the MCP defaults, so omitting them would open a different calculation.
+    batch and tier are omitted when unset or left at the site default.
+    """
     notes: List[str] = []
     cache = w["cache_read_pct"]
-    snapped = int(min(100, round(cache / 5) * 5))
+    snapped = site_cache_pct(cache)
     if snapped != cache:
         notes.append("tokenhubs.dev snaps the cache share to 5%% steps, so the link opens with cache=%d" % snapped)
     parts = [("model", model_id), ("in", _site_num(w["input_tokens_per_req"])),
              ("out", _site_num(w["output_tokens_per_req"])), ("vol", _site_num(w["volume"])),
              ("unit", w["unit"]), ("cache", str(snapped))]
-    if w["batch"]:
+    if w.get("batch"):
         parts.append(("batch", "1"))
+    tier = w.get("tier") or "auto"
+    if tier in ("standard", "long"):
+        parts.append(("tier", tier))
     return SITE_BASE + "?" + "&".join("%s=%s" % (k, quote(v, safe="/")) for k, v in parts), notes
 
 
@@ -261,7 +287,7 @@ def price(m: Dict[str, Any], w: Dict[str, Any]) -> Dict[str, Any]:
 
 def _workload_out(w: Dict[str, Any]) -> Dict[str, Any]:
     return {k: w[k] for k in ("input_tokens_per_req", "output_tokens_per_req", "volume", "unit", "monthly_requests",
-                              "cache_read_pct", "cache_write_pct", "batch", "effective_date", "price_date")} | {
+                              "cache_read_pct", "cache_write_pct", "batch", "tier", "effective_date", "price_date")} | {
         "month_definition": "a day volume is multiplied by 30, as on tokenhubs.dev"}
 
 
@@ -269,7 +295,7 @@ def estimate_monthly_cost(args: Dict[str, Any]) -> Dict[str, Any]:
     m = resolve(args.get("model"))
     w = parse_workload(args)
     res = price(m, w)
-    return {"basis": BASIS, "workload": _workload_out(w), **res}
+    return {"basis": BASIS, "workload": _workload_out(w), **res, "verification_url": res["calculator_url"]}
 
 
 def compare_models(args: Dict[str, Any]) -> Dict[str, Any]:
@@ -311,6 +337,10 @@ def compare_models(args: Dict[str, Any]) -> Dict[str, Any]:
         for r in ranked:
             if r["currency"] == "USD":
                 r["vs_lowest_usd"] = _r(r["monthly_total"] - best)
+    # One workload link is enough to compare: tokenhubs.dev shows every model for the same inputs.
+    verify_model = (usd[0]["model"] if usd else (ranked[0]["model"] if ranked else None))
+    if verify_model:
+        out["verification_url"] = calculator_url(verify_model, w)[0]
     return out
 
 

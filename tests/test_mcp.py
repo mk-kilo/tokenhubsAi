@@ -5,6 +5,7 @@ import subprocess
 import sys
 import unittest
 from unittest import mock
+from urllib.parse import parse_qs, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(os.path.dirname(HERE), "src")
@@ -12,7 +13,8 @@ if not os.environ.get("TOKENHUBS_TEST_INSTALLED"):
     sys.path.insert(0, SRC)
 
 from tokenhubs import mcp, mcp_pricing  # noqa: E402
-from tokenhubs.mcp_pricing import McpInputError, compare_models, estimate_monthly_cost, list_models  # noqa: E402
+from tokenhubs.mcp_pricing import (McpInputError, calculator_url, compare_models,  # noqa: E402
+                                  estimate_monthly_cost, list_models, parse_workload, site_cache_pct)
 
 TODAY = {"TOKENHUBS_TODAY": "2026-12-30"}
 
@@ -118,7 +120,7 @@ class TestEstimate(unittest.TestCase):
         for bad in (dict(model="nope"), dict(model="gpt-5.4", unit="week"), dict(model="gpt-5.4", cache_read_pct=101),
                     dict(model="gpt-5.4", cache_read_pct=80, cache_write_pct=30), dict(model="gpt-5.4", volume=-1),
                     dict(model="gpt-5.4", batch="yes"), dict(model="gpt-5.4", effective_date="january"),
-                    dict(model="gpt-5.4", volume=True), dict()):
+                    dict(model="gpt-5.4", volume=True), dict(model="gpt-5.4", tier="xl"), dict()):
             with self.assertRaises(McpInputError, msg=bad):
                 est(**bad)
 
@@ -145,6 +147,115 @@ class TestCompare(unittest.TestCase):
         e = est(model="gpt-5.5", cache_read_pct=25, volume=100, unit="day")
         c = cmp_(models=["gpt-5.5"], cache_read_pct=25, volume=100, unit="day")
         self.assertEqual(c["results"][0]["monthly_total"], e["monthly_total"])
+
+
+def _query(url):
+    parsed = urlparse(url)
+    return parsed, {k: v[0] for k, v in parse_qs(parsed.query).items()}
+
+
+class TestVerificationLinks(unittest.TestCase):
+    def test_site_cache_pct_rounds_to_nearest_five(self):
+        self.assertEqual(site_cache_pct(0), 0)
+        self.assertEqual(site_cache_pct(2), 0)
+        self.assertEqual(site_cache_pct(3), 5)
+        self.assertEqual(site_cache_pct(37), 35)
+        self.assertEqual(site_cache_pct(38), 40)
+        self.assertEqual(site_cache_pct(100), 100)
+        self.assertEqual(site_cache_pct(99), 100)
+
+    def test_standard_estimate_link_matches_site_params(self):
+        r = est(model="claude-sonnet-5-6", input_tokens_per_req=12000, output_tokens_per_req=1200,
+                volume=150, unit="day", cache_read_pct=40)
+        url = r["verification_url"]
+        self.assertEqual(url, r["calculator_url"])
+        self.assertEqual(url, "https://tokenhubs.dev/?model=claude-sonnet-5-6&in=12000&out=1200&vol=150&unit=day&cache=40")
+        parsed, q = _query(url)
+        self.assertEqual(parsed.scheme, "https")
+        self.assertEqual(parsed.netloc, "tokenhubs.dev")
+        self.assertEqual(set(q), {"model", "in", "out", "vol", "unit", "cache"})
+        self.assertNotIn("batch", q)
+        self.assertNotIn("tier", q)
+        self.assertNotIn("utm_source", q)
+
+    def test_mcp_defaults_are_written_so_the_site_does_not_fall_back(self):
+        # tokenhubs.dev page defaults are 1500/400/500 per day; MCP defaults must be explicit in the link.
+        r = est(model="gpt-5.5")
+        _, q = _query(r["verification_url"])
+        self.assertEqual((q["in"], q["out"], q["vol"], q["unit"], q["cache"]),
+                         ("8000", "1500", "3000", "month", "0"))
+        self.assertNotIn("batch", q)
+        self.assertNotIn("tier", q)
+
+    def test_cached_link_snaps_and_keeps_workload(self):
+        r = est(model="claude-sonnet-5-6", cache_read_pct=37, volume=200, unit="month")
+        self.assertEqual(r["verification_url"],
+                         "https://tokenhubs.dev/?model=claude-sonnet-5-6&in=8000&out=1500&vol=200&unit=month&cache=35")
+        self.assertTrue(any("cache=35" in n for n in r["notes"]))
+        exact = est(model="gemini-4-hydrogen", cache_read_pct=40)
+        self.assertIn("cache=40", exact["verification_url"])
+        self.assertFalse(any("snaps the cache share" in n for n in exact["notes"]))
+
+    def test_batch_link_adds_batch_only_when_on(self):
+        off = est(model="claude-sonnet-5-6", cache_read_pct=40, volume=3000, batch=False)
+        on = est(model="claude-sonnet-5-6", cache_read_pct=40, volume=3000, batch=True)
+        self.assertNotIn("batch=", off["verification_url"])
+        self.assertTrue(on["verification_url"].endswith("&batch=1"))
+        _, q = _query(on["verification_url"])
+        self.assertEqual(q["batch"], "1")
+        self.assertEqual(q["cache"], "40")
+        self.assertEqual(q["model"], "claude-sonnet-5-6")
+
+    def test_tier_omitted_when_auto_and_included_when_forced(self):
+        auto = est(model="gpt-5.4", input_tokens_per_req=300000, output_tokens_per_req=0, volume=1)
+        self.assertTrue(auto["long_context_tier_applied"])
+        self.assertNotIn("tier=", auto["verification_url"])
+        forced_long = est(model="gpt-5.4", input_tokens_per_req=1000, output_tokens_per_req=0, volume=1, tier="long")
+        self.assertTrue(forced_long["long_context_tier_applied"])
+        self.assertTrue(forced_long["verification_url"].endswith("&tier=long"))
+        forced_std = est(model="gpt-5.4", input_tokens_per_req=300000, output_tokens_per_req=0, volume=1,
+                         tier="standard")
+        self.assertFalse(forced_std["long_context_tier_applied"])
+        self.assertTrue(forced_std["verification_url"].endswith("&tier=standard"))
+        self.assertAlmostEqual(forced_std["monthly_total"], 0.3 * 2.5)
+
+    def test_batch_and_tier_together(self):
+        r = est(model="gpt-5.5", input_tokens_per_req=1000, output_tokens_per_req=100, volume=10,
+                unit="day", cache_read_pct=25, batch=True, tier="long")
+        self.assertEqual(
+            r["verification_url"],
+            "https://tokenhubs.dev/?model=gpt-5.5&in=1000&out=100&vol=10&unit=day&cache=25&batch=1&tier=long")
+
+    def test_compare_appends_one_workload_verification_link(self):
+        r = cmp_(models=["claude-opus-5-6", "claude-sonnet-5-6", "gpt-5.5"],
+                 input_tokens_per_req=12000, output_tokens_per_req=1200, volume=150, unit="day",
+                 cache_read_pct=40, batch=True)
+        self.assertTrue(r["verification_url"].startswith("https://tokenhubs.dev/?model="))
+        _, q = _query(r["verification_url"])
+        self.assertEqual((q["in"], q["out"], q["vol"], q["unit"], q["cache"], q["batch"]),
+                         ("12000", "1200", "150", "day", "40", "1"))
+        self.assertEqual(q["model"], r["results"][0]["model"])
+        for row in r["results"]:
+            _, row_q = _query(row["calculator_url"])
+            self.assertEqual(row_q["model"], row["model"])
+            self.assertEqual(row_q["batch"], "1")
+            self.assertEqual(row_q["in"], "12000")
+            self.assertTrue(row["calculator_url"].startswith("https://tokenhubs.dev/?model="))
+
+    def test_compare_cached_and_standard_links(self):
+        cached = cmp_(models=["claude-sonnet-5-6", "gemini-3.8-flash"], cache_read_pct=37)
+        self.assertIn("cache=35", cached["verification_url"])
+        self.assertNotIn("batch=", cached["verification_url"])
+        standard = cmp_(models=["gpt-5.5"])
+        _, q = _query(standard["verification_url"])
+        self.assertEqual(q["model"], "gpt-5.5")
+        self.assertEqual(q["unit"], "month")
+
+    def test_calculator_url_helper_omits_unset_modes(self):
+        w = parse_workload({"input_tokens_per_req": 8000, "output_tokens_per_req": 1500, "volume": 3000})
+        url, notes = calculator_url("deepseek-flash-peak", w)
+        self.assertEqual(url, "https://tokenhubs.dev/?model=deepseek-flash-peak&in=8000&out=1500&vol=3000&unit=month&cache=0")
+        self.assertEqual(notes, [])
 
 
 class TestListModels(unittest.TestCase):
@@ -217,9 +328,18 @@ class TestStdioProtocol(unittest.TestCase):
         self.assertFalse(r3["isError"])
         self.assertAlmostEqual(r3["structuredContent"]["monthly_total"], 120.96)
         self.assertEqual(json.loads(r3["content"][0]["text"]), r3["structuredContent"])
-        self.assertEqual(by_id[4]["result"]["structuredContent"]["results"][0]["model"], "gemini-3.8-flash")
+        self.assertEqual(r3["content"][1]["text"], r3["structuredContent"]["verification_url"])
+        self.assertEqual(r3["content"][1]["text"],
+                         "https://tokenhubs.dev/?model=claude-sonnet-5-6&in=12000&out=1200&vol=150&unit=day&cache=40")
+        r4 = by_id[4]["result"]
+        self.assertEqual(r4["structuredContent"]["results"][0]["model"], "gemini-3.8-flash")
+        self.assertEqual(r4["content"][1]["text"], r4["structuredContent"]["verification_url"])
+        self.assertTrue(r4["content"][1]["text"].startswith("https://tokenhubs.dev/?model="))
+        self.assertIn("in=8000", r4["content"][1]["text"])
+        self.assertIn("unit=month", r4["content"][1]["text"])
         self.assertTrue(by_id[5]["result"]["isError"])
         self.assertIn("unknown model", by_id[5]["result"]["content"][0]["text"])
+        self.assertEqual(len(by_id[5]["result"]["content"]), 1)
         self.assertEqual(by_id[6]["error"]["code"], -32602)
         self.assertEqual(by_id[7]["result"], {})
         self.assertEqual(by_id[8]["error"]["code"], -32601)

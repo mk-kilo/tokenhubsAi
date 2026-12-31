@@ -123,11 +123,14 @@ calculator's official Batch multipliers and long-context tiers.
 Tools:
 
 - `estimate_monthly_cost`: `model`, `input_tokens_per_req`, `output_tokens_per_req`, `volume`, `unit` (`day` or `month`),
-  `cache_read_pct`, optional `cache_write_pct`, `batch`, `effective_date` (`current`, `2027-01`, `2027-01-12`, ...).
+  `cache_read_pct`, optional `cache_write_pct`, `batch`, `tier` (`auto`, `standard` or `long`), `effective_date`
+  (`current`, `2027-01`, `2027-01-12`, ...).
   Returns the monthly breakdown (uncached input, cache read, cache write, output, total) and a prefilled
-  `https://tokenhubs.dev/?model=...&in=...&out=...&vol=...&unit=...&cache=...` link.
+  `https://tokenhubs.dev/?model=...&in=...&out=...&vol=...&unit=...&cache=...` link. The same URL is appended as a
+  clickable verification line so the workload can be opened on tokenhubs.dev. `batch=1` and `tier=standard|long`
+  are added only when those modes are on; cache is rounded to the site's 5% steps.
 - `compare_models`: the same workload across a list of `models` (default: common coding/agent models), ranked by
-  monthly total, each with its calculator link.
+  monthly total, each with its calculator link, plus one clickable verification link for the shared workload.
 - `list_models`: model ids, providers and bundled list prices.
 
 Every result says it is based on bundled published official list prices, not live quotes.
