@@ -363,6 +363,108 @@ class TestCli(unittest.TestCase):
         self.assertEqual(err, "")
 
 
+class TestScheduledUtcPrices(unittest.TestCase):
+    FLASH = "gemini-3.8-flash"
+    BEFORE = {"TOKENHUBS_TODAY": "2026-12-31"}
+    AFTER = {"TOKENHUBS_TODAY": "2027-01-01"}
+
+    def _flash_price(self):
+        m, _ = tokenhubs.get_model(self.FLASH)
+        return m["prices"][0]
+
+    def test_library_estimate_switches_on_2027_01_01_utc(self):
+        with mock.patch.dict(os.environ, self.BEFORE):
+            e = tokenhubs.estimate(self.FLASH, 1_000_000, 1_000_000, 1)
+            self.assertEqual((e.price["input"], e.price["output"], e.price["cache_read"]), (0.75, 3.75, 0.075))
+            self.assertAlmostEqual(e.total, 4.5, places=9)
+            self.assertIn("from 2027-01-01", e.price.get("note", ""))
+        with mock.patch.dict(os.environ, self.AFTER):
+            e = tokenhubs.estimate(self.FLASH, 1_000_000, 1_000_000, 1)
+            self.assertEqual((e.price["input"], e.price["output"], e.price["cache_read"]), (1.5, 7.5, 0.15))
+            self.assertAlmostEqual(e.total, 9.0, places=9)
+            cached = tokenhubs.estimate(self.FLASH, 1_000_000, 0, 1, cache_hit=1.0)
+            self.assertAlmostEqual(cached.total, 0.15, places=9)
+            note = e.price.get("note", "")
+            self.assertIn("from 2027-01-01", note)
+            self.assertNotIn("through 2026-12-31 ($1.50/$7.50 from 2027-01-01)", note)
+
+    def test_cli_est_models_show_and_count_use_effective_rates(self):
+        _, out, _ = run(["est", "-m", self.FLASH, "--in", "1000000", "--out", "1000000", "--vol", "1", "--json"],
+                        env=self.BEFORE)
+        before = json.loads(out)["estimates"][0]
+        self.assertEqual(before["price_per_mtok"], {"input": 0.75, "output": 3.75, "cache_read": 0.075})
+        self.assertAlmostEqual(before["total"], 4.5, places=9)
+        self.assertIn("from 2027-01-01", before["price_note"])
+
+        _, out, _ = run(["est", "-m", self.FLASH, "--in", "1000000", "--out", "1000000", "--vol", "1"],
+                        env=self.AFTER)
+        self.assertIn("in $1.50, out $7.50, cache read $0.15", out)
+        self.assertIn("$9.00", out)
+        self.assertNotIn("from 2027-01-01)", out)  # stale upcoming-change parenthetical
+        self.assertIn("Paid tier from 2027-01-01", out)
+
+        _, out, _ = run(["models"], env=self.AFTER)
+        flash_row = [ln for ln in out.splitlines() if ln.startswith("gemini-3.8-flash")][0]
+        self.assertRegex(flash_row, r"\s1\.5\s+7\.5\s+0\.15\s")
+        _, out, _ = run(["models", "--json"], env=self.BEFORE)
+        listed = [m for m in json.loads(out) if m["id"] == self.FLASH][0]["prices"][0]
+        self.assertEqual((listed["input"], listed["output"], listed["cache_read"]), (0.75, 3.75, 0.075))
+
+        _, out, _ = run(["show", self.FLASH], env=self.AFTER)
+        self.assertIn("in 1.5, out 7.5, cache read 0.15", out)
+        self.assertIn("Paid tier from 2027-01-01", out)
+        _, out, _ = run(["show", self.FLASH, "--json"], env=self.AFTER)
+        shown = json.loads(out)["prices"][0]
+        self.assertEqual((shown["input"], shown["output"], shown["cache_read"]), (1.5, 7.5, 0.15))
+
+        with mock.patch("sys.stdin", io.StringIO("a" * 4000)):
+            _, out, _ = run(["count", "-", "--no-tiktoken", "--provider", "gemini", "--json"], env=self.AFTER)
+        row = [m for m in json.loads(out)["models"] if m["model"] == self.FLASH][0]
+        self.assertAlmostEqual(row["input_cost_per_request"], 1000 / 1e6 * 1.5, places=12)
+
+    def test_reprice_uses_effective_flash_rates(self):
+        recs_path = SAMPLE
+        with mock.patch.dict(os.environ, self.AFTER):
+            r = tokenhubs.reprice(core.read_jsonl(recs_path), [self.FLASH])
+        e = r.rows[0]
+        self.assertEqual((e.price["input"], e.price["output"], e.price["cache_read"]), (1.5, 7.5, 0.15))
+        _, out, _ = run(["reprice", SAMPLE, "--to", self.FLASH, "--json"], env=self.AFTER)
+        priced = json.loads(out)["targets"][0]
+        self.assertEqual(priced["price_per_mtok"]["input"], 1.5)
+
+    def test_gemini_4_hydrogen_list_price_unchanged_on_flash_change_date(self):
+        with mock.patch.dict(os.environ, self.BEFORE):
+            before = tokenhubs.estimate("gemini-4-hydrogen", 1_000_000, 1_000_000, 1)
+        with mock.patch.dict(os.environ, self.AFTER):
+            after = tokenhubs.estimate("gemini-4-hydrogen", 1_000_000, 1_000_000, 1)
+        self.assertEqual((before.price["input"], before.price["output"], before.price["cache_read"]),
+                         (1.5, 7.5, 0.075))
+        self.assertEqual((after.price["input"], after.price["output"], after.price["cache_read"]),
+                         (1.5, 7.5, 0.075))
+        self.assertAlmostEqual(before.total, after.total, places=9)
+
+    def test_effective_prices_do_not_mutate_bundled_snapshot(self):
+        with mock.patch.dict(os.environ, self.AFTER):
+            self.assertEqual(self._flash_price()["input"], 1.5)
+        with mock.patch.dict(os.environ, self.BEFORE):
+            self.assertEqual(self._flash_price()["input"], 0.75)
+        raw = [m for m in core._load()["models"] if m["id"] == self.FLASH][0]["prices"][0]
+        self.assertEqual(raw["input"], 0.75)
+
+    def test_cli_and_mcp_share_flash_rates(self):
+        from tokenhubs.mcp_pricing import estimate_monthly_cost, list_models as mcp_list
+        for env, expected in ((self.BEFORE, (0.75, 3.75, 0.075)), (self.AFTER, (1.5, 7.5, 0.15))):
+            with mock.patch.dict(os.environ, env):
+                cli = tokenhubs.estimate(self.FLASH, 1_000_000, 1_000_000, 1)
+                mcp = estimate_monthly_cost({"model": self.FLASH, "input_tokens_per_req": 1_000_000,
+                                             "output_tokens_per_req": 1_000_000, "volume": 1})
+                listed = [m for m in mcp_list({})["models"] if m["id"] == self.FLASH][0]
+            self.assertEqual((cli.price["input"], cli.price["output"], cli.price["cache_read"]), expected)
+            self.assertEqual((mcp["rates_per_mtok"]["input"], mcp["rates_per_mtok"]["output"],
+                              mcp["rates_per_mtok"]["cache_read"]), expected)
+            self.assertEqual((listed["input"], listed["output"], listed["cache_read"]), expected)
+
+
 class TestCount(unittest.TestCase):
     def test_approx(self):
         self.assertEqual(approx_tokens("abcdefgh"), 2)
