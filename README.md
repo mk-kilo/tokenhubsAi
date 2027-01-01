@@ -10,7 +10,7 @@ interactive front end for this data: compare models, change the workload, share 
 - `tokenhubs mcp`: MCP server for Claude Code, Cursor and Codex (see below)
 - `data/prices.json` / `data/prices.csv`: use the data directly, no install ([schema](data/SCHEMA.md))
 
-Offline, no telemetry, no dependencies (Python 3.9+).
+Offline, no telemetry, no dependencies (Python 3.9+). See [Privacy](#privacy) for details.
 
 ```bash
 pip install tokenhubs          # or: pipx install tokenhubs
@@ -51,6 +51,24 @@ Usage: 3 records (2 lines skipped: no usage found)
 No install? Try the web calculator: **[tokenhubs.dev](https://tokenhubs.dev/?utm_source=github)**
 
 ---
+
+## Privacy
+
+The tokenhubs CLI, Python library and local MCP server run all cost calculations on your machine using bundled pricing
+data. The MCP server communicates with your editor or coding agent over local standard input/output. tokenhubs collects
+no telemetry: it does not send your prompts, files, usage logs, other user inputs or usage numbers to any server, and
+it neither requires nor reads API keys.
+
+- **Calculator links** returned by the CLI and MCP server include the model and workload numbers (token counts,
+  request volume and cache settings) in the URL. Generating these links does not access the network. If you open or
+  share a link, the parameters are visible to recipients and are sent when the page is requested.
+  Use `--no-link` or `TOKENHUBS_NO_LINK=1` to disable the CLI link.
+- **Your MCP client** receives the tool results. Your editor or AI agent may pass those results and inputs to its own
+  model provider, depending on the client's settings.
+- **Separate network access:** Installing packages, the optional tiktoken tokenizer's first-time encoding download,
+  and the maintainer script `scripts/refresh_prices.py` can download data. These downloads do not upload your prompts
+  or usage data. This local-only statement covers installations on your own machine, not online test environments such as Glama's
+  MCP Inspector.
 
 ## What is in the data
 
