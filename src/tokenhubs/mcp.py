@@ -34,6 +34,9 @@ _WORKLOAD_PROPS: Dict[str, Any] = {
     "batch": {"type": "boolean", "default": False,
               "description": "Price with the Batch API where the provider officially lists a Batch price "
                              "(for example 50% of standard for OpenAI, Anthropic and Google)."},
+    "tier": {"type": "string", "enum": ["auto", "standard", "long"], "default": "auto",
+             "description": "Prompt-length tier, matching tokenhubs.dev. 'auto' (default) uses input tokens "
+                            "per request; 'standard' or 'long' forces that tier where the provider lists one."},
     "effective_date": {"type": "string", "default": "current",
                        "description": "Price date: 'current' (today, UTC), 'YYYY-MM' or 'YYYY-MM-DD'. Use '2027-01' "
                                       "or '2027-01-01' for prices from January 1, 2027 (Gemini 3.8 Flash doubles) and "
@@ -49,8 +52,8 @@ TOOLS = [
         "name": "estimate_monthly_cost",
         "title": "Estimate monthly LLM API cost",
         "description": "Estimate the monthly cost of an LLM API workload for one model: uncached input, cache reads, "
-                       "cache writes and output, plus a tokenhubs.dev calculator link prefilled with the workload. "
-                       + BASIS,
+                       "cache writes and output, plus a clickable tokenhubs.dev verification link prefilled with "
+                       "the workload. " + BASIS,
         "inputSchema": {
             "type": "object",
             "properties": {"model": {"type": "string", "description": _MODEL_DESC}, **_WORKLOAD_PROPS},
@@ -63,7 +66,8 @@ TOOLS = [
         "name": "compare_models",
         "title": "Compare monthly LLM API costs",
         "description": "Compare the monthly cost of one workload across several models, ranked lowest first, each with "
-                       "its tokenhubs.dev calculator link. Without 'models', compares common coding/agent models: "
+                       "its tokenhubs.dev calculator link, plus a clickable verification link for the shared workload. "
+                       "Without 'models', compares common coding/agent models: "
                        + ", ".join(DEFAULT_COMPARE) + ". " + BASIS,
         "inputSchema": {
             "type": "object",
@@ -101,8 +105,13 @@ def _error(id_: Any, code: int, message: str) -> Dict[str, Any]:
 
 
 def _tool_result(payload: Dict[str, Any], is_error: bool = False) -> Dict[str, Any]:
-    res: Dict[str, Any] = {"content": [{"type": "text", "text": json.dumps(payload, indent=2, ensure_ascii=False)}],
-                           "isError": is_error}
+    # Keep the JSON body first so existing callers can json.loads(content[0].text).
+    # Append the verification URL as its own text item so editors can click it.
+    content = [{"type": "text", "text": json.dumps(payload, indent=2, ensure_ascii=False)}]
+    url = payload.get("verification_url") if not is_error else None
+    if isinstance(url, str) and url.startswith("https://tokenhubs.dev/"):
+        content.append({"type": "text", "text": url})
+    res: Dict[str, Any] = {"content": content, "isError": is_error}
     if not is_error:
         res["structuredContent"] = payload
     return res
