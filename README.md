@@ -213,10 +213,24 @@ A weekly GitHub workflow runs it and opens a pull request; a person checks each 
 merging. Price changes are never tagged or published automatically. Corrections are welcome as issues or PRs, with a
 link to the official page.
 
+## Example: Firecrawl pricing-page monitor
+
+[`examples/firecrawl-pricing-monitor/`](examples/firecrawl-pricing-monitor/) is an open-source template that scrapes
+official LLM pricing pages (OpenAI, Anthropic, Google Gemini) as Markdown with the Firecrawl `/v1/scrape` API, stores
+local snapshots, and reports diffs. `--sample` runs offline with no API key. After a reported change, confirm the
+provider page, then refresh tokenhubs data as above. Firecrawl credit cost for a scrape workload is
+**estimated from published official list prices** at
+[tokenhubs.dev/firecrawl-pricing](https://tokenhubs.dev/firecrawl-pricing).
+
+Get a Firecrawl API key: [https://firecrawl.link/mPFqdkA](https://firecrawl.link/mPFqdkA). New users get 10% off their
+first purchase. Affiliate link: we may earn a commission at no extra cost to you.
+
 ## License
 
 MIT, code and data. Source and issues: [github.com/mk-kilo/tokenhubsAi](https://github.com/mk-kilo/tokenhubsAi).
 
 ---
 
-*Disclosure: the author also runs tokenhubs.dev. tokenhubs.dev contains affiliate links; this package and README do not.*
+*Disclosure: the author also runs tokenhubs.dev. tokenhubs.dev contains affiliate links. This README's Firecrawl
+signup link ([https://firecrawl.link/mPFqdkA](https://firecrawl.link/mPFqdkA)) is an affiliate link: we may earn a
+commission at no extra cost to you. The tokenhubs package itself does not include affiliate links.*
