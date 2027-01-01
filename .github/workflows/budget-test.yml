@@ -1,0 +1,47 @@
+name: Offline budget action test
+on:
+  pull_request:
+    paths:
+      - 'actions/budget/**'
+      - 'src/tokenhubs/**'
+      - '.github/workflows/budget-test.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 actions/budget/test_budget.py
+      - id: boundary
+        uses: ./actions/budget
+        with:
+          model: claude-sonnet-5-5
+          input-tokens: '8000'
+          output-tokens: '1500'
+          requests: '3000'
+          cache-percent: '35'
+          budget: '77.04'
+          fail-on-exceed: 'true'
+      - name: Check exact outputs
+        env:
+          COST: ${{ steps.boundary.outputs.cost }}
+          EXCEEDED: ${{ steps.boundary.outputs.exceeded }}
+        run: test "$COST" = 77.04 && test "$EXCEEDED" = false
+      - id: over
+        continue-on-error: true
+        uses: ./actions/budget
+        with:
+          model: claude-sonnet-5-5
+          input-tokens: '8000'
+          output-tokens: '1500'
+          requests: '3000'
+          cache-percent: '35'
+          budget: '77.039999'
+          fail-on-exceed: 'true'
+      - name: Verify enforcement
+        if: steps.over.outcome != 'failure' || steps.over.outputs.exceeded != 'true'
+        run: exit 1
