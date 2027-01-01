@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "tokenhubs"
 version = "0.2.2"
-description = "Dated, sourced LLM API price dataset and a tiny offline CLI: estimate monthly cost, re-price usage logs, count tokens."
+description = "Dated, sourced LLM API price dataset and a tiny offline CLI from tokenhubs.dev: estimate monthly cost, re-price usage logs, count tokens."
 dynamic = ["readme"]
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
