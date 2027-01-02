@@ -13,7 +13,7 @@ claude-haiku-5-5,Claude Haiku 5.5,Anthropic,USD,,0.1,0.5,0.01,official,https://p
 gemini-4-carbon,Gemini 4 Carbon,Google Gemini,USD,,4,20,0.2,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier
 gemini-4-neon,Gemini 4 Neon,Google Gemini,USD,,3,15,0.15,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier; thinking tokens billed as output
 gemini-4-hydrogen,Gemini 4 Hydrogen,Google Gemini,USD,,1.5,7.5,0.075,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier; free tier also available
-gemini-3.8-flash,Gemini 3.8 Flash,Google Gemini,USD,,0.75,3.75,0.075,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier through 2026-12-31 ($1.50/$7.50 from 2027-01-01)
+gemini-3.8-flash,Gemini 3.8 Flash,Google Gemini,USD,,0.75,3.75,0.075,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier · UTC display date · price changes 2027-01-01
 gemini-3.5-flash-lite,Gemini 3.5 Flash-Lite,Google Gemini,USD,,0.3,2.5,0.03,official,https://ai.google.dev/gemini-api/docs/pricing,2026-12-01,Paid tier; free tier also available
 deepseek-flash,deepseek-flash,DeepSeek,USD,peak,0.3,1.2,0.006,official,https://api-docs.deepseek.com/quick_start/pricing/,2026-12-01,Mon–Fri 01–04 & 06–10 UTC (excl. CN holidays)
 deepseek-flash,deepseek-flash,DeepSeek,USD,offpeak,0.15,0.6,0.003,official,https://api-docs.deepseek.com/quick_start/pricing/,2026-12-01,"50% off peak; nights, weekends & CN holidays"
